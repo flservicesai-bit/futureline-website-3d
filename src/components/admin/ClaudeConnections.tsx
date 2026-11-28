@@ -43,7 +43,7 @@ export default function ClaudeConnections() {
         <h3 className="text-sm font-bold text-navy">Claude connector</h3>
       </div>
       <p className="text-xs text-ink-muted mb-4">
-        Apps you allowed to read admin data through <code className="font-mono">/api/mcp</code>. Read-only. Changing your password also disconnects them.
+        Apps you allowed to use admin data through <code className="font-mono">/api/mcp</code>. They can read everything and update leads (stage, priority, follow-ups, notes). Changing your password also disconnects them.
       </p>
 
       {rows === null ? (

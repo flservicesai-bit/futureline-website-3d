@@ -5,7 +5,8 @@ import { rateLimit } from '@/lib/rateLimit';
 import { registerAdminTools } from '@/lib/mcp/admin-tools';
 
 /**
- * The Claude connector: a read-only MCP server over Streamable HTTP.
+ * The Claude connector: an admin MCP server over Streamable HTTP (read-only
+ * apart from update_lead).
  * Add https://futureline.ai/api/mcp as a custom connector in Claude; it signs
  * in through /api/oauth (lib/oauth.ts). Stateless: every POST builds a fresh
  * server, answers with JSON, and closes. See docs/CLAUDE-CONNECTOR.md.
@@ -14,7 +15,7 @@ export const dynamic = 'force-dynamic';
 
 const INSTRUCTIONS = `FutureLine (futureline.ai) is an Omani company that sells online courses and AI/software services.
 These tools read the live admin data: users (clients), leads (the sales pipeline), orders and payments, course enrolments and progress, and the log of emails the site sends.
-All tools are read-only. Amounts are in Omani rials (OMR, 3 decimals). Times are UTC; Oman is UTC+4.
+All tools are read-only except update_lead, which changes a lead's stage, priority, follow-up date or notes (it never emails anyone). Amounts are in Omani rials (OMR, 3 decimals). Times are UTC; Oman is UTC+4.
 Start with get_overview for "how are we doing" questions; use search_people then get_client or get_lead to look someone up.`;
 
 async function handle(req: Request) {

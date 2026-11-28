@@ -34,6 +34,7 @@ const ACTIVITY_ICONS: Record<string, string> = {
   MESSAGE: '💬',
   OFFER_PREPARED: '📑',
   FOLLOW_UP_SCHEDULED: '⏰',
+  CONTACTED: '✅',
 };
 
 export default function LeadDetailPage() {

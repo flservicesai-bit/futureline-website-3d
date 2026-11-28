@@ -1,9 +1,10 @@
 # Claude connector and Telegram alerts
 
-## Claude connector (read-only admin data)
+## Claude connector (admin data, plus lead updates)
 
 futureline.ai runs an MCP server at **`https://futureline.ai/api/mcp`**, so an
-admin can ask Claude about clients, leads, orders, courses and sent emails.
+admin can ask Claude about clients, leads, orders, courses and sent emails, and
+have Claude move leads through the pipeline.
 
 ### Connect it
 
@@ -18,7 +19,9 @@ Claude Code can use the same URL:
 claude mcp add --transport http futureline https://futureline.ai/api/mcp
 ```
 
-### Tools (all read-only)
+### Tools
+
+All read-only except `update_lead`.
 
 | Tool | What it answers |
 |---|---|
@@ -31,6 +34,7 @@ claude mcp add --transport http futureline https://futureline.ai/api/mcp
 | `list_orders` | Orders and payments by status, method or age, with totals (OMR) |
 | `get_course_stats` | Per course: enrolments, completions, average progress, paid orders, revenue |
 | `list_emails` | The email log: what the site sent, to whom, and whether it was delivered |
+| `update_lead` | **Writes.** Changes stage, priority, next follow-up or "contacted now", and adds a note, for up to 50 leads picked by id or email. Each change goes into the lead's activity history, credited to the admin who approved the connection. It never emails the lead. |
 
 ### Security
 
@@ -44,6 +48,8 @@ claude mcp add --transport http futureline https://futureline.ai/api/mcp
   old pair. Codes and tokens are stored only as SHA-256 hashes.
 - **To disconnect:** go to **Admin → Settings → Claude connector → Revoke**.
   Changing or resetting the admin password also disconnects every app.
+- **What `update_lead` can't do:** change a lead's name, email, phone or message,
+  delete a lead, or touch users, orders, payments or courses.
 - **What the tools never read:** password hashes, reset or verification tokens,
   and email bodies.
 - **Audit log:** every tool call is recorded in `McpAuditLog` (who, which app,

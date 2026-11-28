@@ -1,5 +1,6 @@
 /**
- * Read-only admin tools for the Claude connector (/api/mcp).
+ * Admin tools for the Claude connector (/api/mcp). All are read-only except
+ * update_lead, which changes a lead's pipeline fields.
  *
  * Every query selects its fields explicitly: password hashes, reset and
  * verification tokens and session versions are never read here. Each call is
@@ -425,5 +426,111 @@ export function registerAdminTools(server: McpServer, ctx: Ctx) {
       ]);
       return ok({ total, emails });
     }),
+  );
+
+  // The one write tool. It changes only pipeline fields, never contact details,
+  // and logs each change in the lead's activity history like the admin page does.
+  server.registerTool(
+    'update_lead',
+    {
+      title: 'Update leads',
+      description:
+        'Changes the pipeline status of one or more leads: stage, priority, next follow-up date, "contacted now", and an optional note. ' +
+        'Pick leads by id (from list_leads or search_people) or by email (every lead with that email). Up to 50 at once. ' +
+        'It never emails the lead. Confirm with the admin before changing many leads.',
+      inputSchema: {
+        ids: z.array(z.string().min(5).max(40)).max(50).optional().describe('Lead ids'),
+        emails: z.array(z.string().email().max(200)).max(50).optional().describe('Update every lead with these emails'),
+        stage: z.enum(STAGES).optional(),
+        priority: z.enum(PRIORITIES).optional(),
+        markContacted: z.boolean().optional().describe('Set "last contacted" to now'),
+        nextFollowUp: z
+          .string()
+          .datetime({ offset: true })
+          .nullable()
+          .optional()
+          .describe('ISO-8601 date-time for the next follow-up, or null to clear it'),
+        note: z.string().trim().min(1).max(2000).optional().describe('Note to add to each lead'),
+      },
+      annotations: { title: 'Update leads', readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    audited(
+      'update_lead',
+      async (a: {
+        ids?: string[];
+        emails?: string[];
+        stage?: (typeof STAGES)[number];
+        priority?: (typeof PRIORITIES)[number];
+        markContacted?: boolean;
+        nextFollowUp?: string | null;
+        note?: string;
+      }) => {
+        const fail = (message: string) => ({ ...ok({ error: message }), isError: true });
+        if (!a.ids?.length && !a.emails?.length) return fail('Give ids or emails.');
+        if (!a.stage && !a.priority && !a.markContacted && a.nextFollowUp === undefined && !a.note) {
+          return fail('Nothing to change: give stage, priority, markContacted, nextFollowUp or note.');
+        }
+
+        const leads = await prisma.lead.findMany({
+          where: {
+            OR: [
+              ...(a.ids?.length ? [{ id: { in: a.ids } }] : []),
+              ...(a.emails?.length ? a.emails.map((e) => ({ email: { equals: e, mode: 'insensitive' as const } })) : []),
+            ],
+          },
+          select: { id: true, firstName: true, lastName: true, email: true, stage: true, priority: true },
+          take: 100,
+        });
+        if (!leads.length) return fail('No matching leads.');
+        if (leads.length > 50) return fail(`That matches ${leads.length} leads; the limit is 50 per call.`);
+
+        const now = new Date();
+        const data: Prisma.LeadUpdateInput = {
+          ...(a.stage ? { stage: a.stage } : {}),
+          ...(a.priority ? { priority: a.priority } : {}),
+          ...(a.markContacted ? { lastContactedAt: now } : {}),
+          ...(a.nextFollowUp !== undefined ? { nextFollowUpAt: a.nextFollowUp ? new Date(a.nextFollowUp) : null } : {}),
+        };
+
+        const updated = await prisma.$transaction(async (tx) => {
+          const out = [];
+          for (const l of leads) {
+            if (Object.keys(data).length) await tx.lead.update({ where: { id: l.id }, data });
+            const activities: Prisma.LeadActivityCreateManyInput[] = [];
+            const by = { leadId: l.id, performedBy: ctx.userId, metadata: { via: 'claude-connector' } };
+            if (a.stage && a.stage !== l.stage) {
+              activities.push({ ...by, type: 'STAGE_CHANGE', description: `Stage changed from ${l.stage} to ${a.stage}` });
+            }
+            if (a.priority && a.priority !== l.priority) {
+              activities.push({ ...by, type: 'PRIORITY_CHANGE', description: `Priority changed from ${l.priority} to ${a.priority}` });
+            }
+            if (a.markContacted) activities.push({ ...by, type: 'CONTACTED', description: 'Marked as contacted' });
+            if (a.nextFollowUp !== undefined) {
+              activities.push({
+                ...by,
+                type: 'FOLLOW_UP_SCHEDULED',
+                description: a.nextFollowUp ? `Follow-up set for ${new Date(a.nextFollowUp).toISOString().slice(0, 10)}` : 'Follow-up cleared',
+              });
+            }
+            if (a.note) {
+              await tx.leadNote.create({ data: { leadId: l.id, content: a.note, authorId: ctx.userId } });
+              activities.push({ ...by, type: 'NOTE_ADDED', description: 'Note added' });
+            }
+            if (activities.length) await tx.leadActivity.createMany({ data: activities });
+            out.push({
+              id: l.id,
+              name: `${l.firstName} ${l.lastName}`.trim(),
+              email: l.email,
+              stage: a.stage ? `${l.stage} → ${a.stage}` : l.stage,
+              ...(a.priority ? { priority: `${l.priority} → ${a.priority}` } : {}),
+            });
+          }
+          return out;
+        });
+
+        const missingIds = (a.ids ?? []).filter((id) => !leads.some((l) => l.id === id));
+        return ok({ updated: updated.length, leads: updated, ...(missingIds.length ? { notFound: missingIds } : {}) });
+      },
+    ),
   );
 }
