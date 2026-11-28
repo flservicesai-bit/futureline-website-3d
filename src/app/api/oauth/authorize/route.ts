@@ -95,11 +95,12 @@ export async function GET(req: Request) {
   const host = new URL(redirectUri).host;
   return page(
     'Connect to FutureLine',
-    `<h1>Allow ${esc(client.name)} to read your FutureLine admin data?</h1>
+    `<h1>Allow ${esc(client.name)} to use your FutureLine admin data?</h1>
 <div class="who">Signed in as <b>${esc(session.user.email)}</b><br>Returns to <b>${esc(host)}</b></div>
 <p>It will be able to <b>read</b>:</p>
 <ul><li>Clients and their orders, enrolments and progress</li><li>Leads, their activity and notes</li><li>Orders, payments and revenue</li><li>Course statistics</li><li>The log of emails the site sends</li></ul>
-<p>It cannot change anything on the site.</p>
+<p>It can also <b>update leads</b>: stage, priority, follow-up date and notes.</p>
+<p>It cannot change anything else, delete anything, take payments or send emails.</p>
 <form method="post" action="/api/oauth/authorize">
 <input type="hidden" name="consent" value="${esc(consent)}">
 <div class="row"><button class="no" name="decision" value="deny">Cancel</button><button class="yes" name="decision" value="approve">Allow</button></div>
