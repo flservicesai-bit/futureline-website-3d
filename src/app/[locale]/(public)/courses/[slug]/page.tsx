@@ -162,6 +162,14 @@ export default async function CourseDetailPage({
   // already enrolled keeps their access.
   const soon = course.comingSoon && enrollState !== 'enrolled';
   const ts = await getTranslations({ locale, namespace: 'comingSoon' });
+  const signedInEmail = session?.user?.email ?? null;
+  const onWaitlist =
+    soon && signedInEmail
+      ? !!(await prisma.lead.findFirst({
+          where: { email: { equals: signedInEmail, mode: 'insensitive' }, tags: `waitlist,${course.slug}` },
+          select: { id: true },
+        }))
+      : false;
 
   // What checkout charges (src/app/api/checkout/route.ts).
   const charged = course.discountPrice ?? course.price;
@@ -358,11 +366,7 @@ export default async function CourseDetailPage({
                       </p>
                       <p className="mt-3 text-2xl font-semibold tracking-tight text-navy">{ts('heading')}</p>
                     </div>
-                    <NotifyMeForm
-                      slug={course.slug}
-                      defaultName={session?.user?.name ?? ''}
-                      defaultEmail={session?.user?.email ?? ''}
-                    />
+                    <NotifyMeForm slug={course.slug} signedIn={!!signedInEmail} onList={onWaitlist} />
                   </>
                 ) : (
                 <>

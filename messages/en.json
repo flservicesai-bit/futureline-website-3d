@@ -2274,14 +2274,14 @@
     "badge": "Coming soon",
     "cardCta": "Notify me",
     "heading": "This course is on its way",
-    "formLede": "Leave your name and email and we will tell you as soon as it opens, before anyone else.",
-    "name": "Name",
-    "email": "Email",
+    "formLede": "Tap Notify me and continue with Google. We will email you as soon as it opens, before anyone else.",
     "submit": "Notify me",
-    "sending": "Sending…",
+    "sending": "One moment…",
     "sentTitle": "You're on the list",
     "sentBody": "We will email you as soon as the course opens.",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "ledeSignedIn": "Tap Notify me and we will email you as soon as it opens, before anyone else.",
+    "googleNote": "You will sign in with your Google account."
   },
   "promptLibrary": {
     "eyebrow": "Prompt library · {count} prompts · free",
@@ -2380,6 +2380,61 @@
     "tryCashier": "Sign in as a cashier: ring up an order and print the receipt.",
     "tryViewer": "Sign in as a viewer: see the reports without cost or profit.",
     "ctaTitle": "Want a system like this for your business?",
-    "ctaBody": "Tell us how you work and we'll build it around your team."
+    "ctaBody": "Tell us how you work and we'll build it around your team.",
+    "openDemo": "Try the live demo",
+    "warehouse": {
+      "kind": "Inventory · Importers",
+      "title": "Import inventory system",
+      "body": "Built for an importer that buys from overseas factories and sells across the GCC. It follows each container from purchase order to shelf, works out the true landed cost of every unit, and updates stock, stock value and profit with every sale.",
+      "features": [
+        "Stock, incoming units and reorder level for every product.",
+        "Receive a factory container into stock with one click.",
+        "True landed cost: freight, customs and clearing split by value.",
+        "Sales and invoices that never let you oversell.",
+        "Low-stock alerts, stock history and CSV export."
+      ],
+      "try": [
+        "Sign in as the owner: receive the container waiting at port and watch stock and cost update.",
+        "Sign in as sales: record a sale, print the invoice, then try to sell more than is in stock.",
+        "Sign in as warehouse: adjust a stock count and see it in the history, with no access to sales or profit."
+      ],
+      "alt": "The inventory system's dashboard: stock value, low-stock list and containers on the way."
+    },
+    "carRental": {
+      "kind": "Operations · Car rental",
+      "title": "Car rental management",
+      "body": "The day-to-day system for a car rental office: fleet, bookings and contracts from hand-over to return, with payments, deposits and printable receipts. The owner sees the money, overdue cars and upcoming expiries in one place.",
+      "features": [
+        "Live fleet status: rented, available or in maintenance.",
+        "Bookings with clash checks, one-tap hand-over and contract close.",
+        "Payments, deposits and refunds with printable receipts and contracts.",
+        "A month calendar showing every car's bookings at a glance.",
+        "Monthly money, profit per car, expenses and expiry alerts."
+      ],
+      "try": [
+        "Sign in as the owner: create a rental, hand the car over, then close the contract.",
+        "Sign in as the front desk: you only see rentals, the calendar, cars and customers.",
+        "Change a staff member's access in Settings and sign in as them to see the difference."
+      ],
+      "alt": "The car rental dashboard: money collected, outstanding balances, active rentals and overdue cars."
+    },
+    "restaurant": {
+      "kind": "Point of sale · Restaurants",
+      "title": "Restaurant POS",
+      "body": "Takes dine-in and takeaway orders, seats them at tables and sends them straight to a live kitchen display, where cooks move each ticket from new to ready. Staff close bills by cash, card or split, and the owner tracks the cash drawer, menu and daily sales from one dashboard.",
+      "features": [
+        "Dine-in and takeaway orders with table selection and dish options.",
+        "Live kitchen display with item tick-off and overdue colour alerts.",
+        "Order now, pay later: close the bill by cash, card or split.",
+        "Table map showing occupied, reserved and free tables at a glance.",
+        "Cash drawer reconciliation, a daily sales dashboard and top-seller reports."
+      ],
+      "try": [
+        "Sign in as a waiter: pick a table, add dishes with options and send the order to the kitchen.",
+        "Sign in as kitchen staff: tick items off and move the ticket to ready and served.",
+        "Sign in as the cashier: close the bill with a split payment and free the table."
+      ],
+      "alt": "The restaurant POS kitchen display: new, confirmed, in-progress and ready orders."
+    }
   }
 }

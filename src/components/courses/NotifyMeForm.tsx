@@ -1,30 +1,52 @@
 'use client';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { signIn } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
-import { BellRing, CheckCircle } from 'lucide-react';
-import { Honeypot, HONEYPOT_FIELD, honeypotValue } from '@/components/Honeypot';
+import { BellRing, CheckCircle, Loader2 } from 'lucide-react';
 
-/** Replaces checkout on a coming-soon course: name + email, saved as a waitlist lead. */
-export function NotifyMeForm({ slug, defaultName = '', defaultEmail = '' }: { slug: string; defaultName?: string; defaultEmail?: string }) {
+/** The query flag that brings a visitor back from Google ready to join the list. */
+const RETURN_FLAG = 'notify';
+
+/**
+ * Replaces checkout on a coming-soon course: one "Notify me" button. A visitor
+ * who isn't signed in goes through Google first and comes back with
+ * ?notify=1, which joins the list without a second click. The name and email
+ * come from the account, so every sign-up is a real, verified address.
+ */
+export function NotifyMeForm({ slug, signedIn, onList }: { slug: string; signedIn: boolean; onList: boolean }) {
   const t = useTranslations('comingSoon');
-  const [name, setName] = useState(defaultName);
-  const [email, setEmail] = useState(defaultEmail);
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>(onList ? 'sent' : 'idle');
+  const autoRan = useRef(false);
 
-  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const trap = honeypotValue(e.currentTarget);
+  const join = useCallback(async () => {
     setStatus('sending');
     try {
-      const res = await fetch(`/api/courses/${encodeURIComponent(slug)}/notify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, [HONEYPOT_FIELD]: trap }),
-      });
+      const res = await fetch(`/api/courses/${encodeURIComponent(slug)}/notify`, { method: 'POST' });
       setStatus(res.ok ? 'sent' : 'error');
     } catch {
       setStatus('error');
     }
+  }, [slug]);
+
+  // Back from Google: finish the sign-up, then drop the flag from the address.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has(RETURN_FLAG) || autoRan.current) return;
+    autoRan.current = true;
+    url.searchParams.delete(RETURN_FLAG);
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    if (signedIn && !onList) join();
+  }, [signedIn, onList, join]);
+
+  const onClick = () => {
+    if (signedIn) {
+      join();
+      return;
+    }
+    setStatus('sending');
+    const back = new URL(window.location.href);
+    back.searchParams.set(RETURN_FLAG, '1');
+    signIn('google', { callbackUrl: back.pathname + back.search });
   };
 
   if (status === 'sent') {
@@ -40,31 +62,24 @@ export function NotifyMeForm({ slug, defaultName = '', defaultEmail = '' }: { sl
   }
 
   return (
-    <form onSubmit={submit} className="space-y-3">
-      <p className="text-sm text-ink-muted">{t('formLede')}</p>
-      <div>
-        <label className="fl-label" htmlFor="cs-name">{t('name')}</label>
-        <input id="cs-name" required maxLength={100} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="fl-input" />
-      </div>
-      <div>
-        <label className="fl-label" htmlFor="cs-email">{t('email')}</label>
-        <input id="cs-email" type="email" required maxLength={200} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="fl-input" />
-      </div>
-      <Honeypot />
+    <div className="space-y-3">
+      <p className="text-sm text-ink-muted">{signedIn ? t('ledeSignedIn') : t('formLede')}</p>
       <button
-        type="submit"
+        type="button"
+        onClick={onClick}
         disabled={status === 'sending'}
         className="flex w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
         data-cursor="hover"
       >
-        <BellRing size={16} aria-hidden />
+        {status === 'sending' ? <Loader2 size={16} aria-hidden className="animate-spin" /> : <BellRing size={16} aria-hidden />}
         {status === 'sending' ? t('sending') : t('submit')}
       </button>
+      {!signedIn && <p className="text-center text-xs text-ink-muted">{t('googleNote')}</p>}
       {status === 'error' && (
         <p role="alert" className="text-sm text-red-600">
           {t('error')}
         </p>
       )}
-    </form>
+    </div>
   );
 }

@@ -1,22 +1,18 @@
 import { NextResponse } from 'next/server';
-import { z } from 'zod';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { HONEYPOT_FIELD } from '@/components/Honeypot';
-import { formatZodError } from '@/lib/validations';
 import { rateLimit, getRateLimitHeaders, getClientIp } from '@/lib/rateLimit';
 import { notifyAdminNewLead } from '@/lib/notifications';
 import { alertNewLead } from '@/lib/admin-alerts';
 
 /**
- * "Notify me" on a coming-soon course. Saves the visitor as a lead tagged
- * waitlist,<slug> (once per email and course) so the admin can email them
- * when the course opens. Only works while the course is public and coming soon.
+ * "Notify me" on a coming-soon course. The visitor signs in (with Google from
+ * the button) first, so the name and email come from their account, not a
+ * form. Saves them as a lead tagged waitlist,<slug> (once per email and
+ * course) so the admin can email them when the course opens. Only works while
+ * the course is public and coming soon.
  */
-const schema = z.object({
-  name: z.string().trim().min(1, 'Name is required').max(100),
-  email: z.string().trim().toLowerCase().email('Enter a valid email').max(200),
-  phone: z.string().trim().max(30).optional().nullable(),
-});
 
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   try {
@@ -29,13 +25,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
       );
     }
 
-    const body = await req.json().catch(() => null);
-    const trap = body?.[HONEYPOT_FIELD];
-    if (typeof trap === 'string' && trap.trim() !== '') return NextResponse.json({ success: true });
-
-    const parsed = schema.safeParse(body);
-    if (!parsed.success) return NextResponse.json({ error: formatZodError(parsed.error) }, { status: 400 });
-    const { name, email, phone } = parsed.data;
+    const session = await getServerSession(authOptions);
+    const email = session?.user?.email?.trim().toLowerCase();
+    if (!email) return NextResponse.json({ error: 'Sign in first.' }, { status: 401 });
+    const name = session?.user?.name?.trim() || email.split('@')[0];
 
     const { slug } = await params;
     const course = await prisma.course.findUnique({
@@ -62,7 +55,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         firstName,
         lastName: rest.join(' '),
         email,
-        phone: phone || null,
+        phone: null,
         tourType: topic,
         message,
         source,
@@ -76,8 +69,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
       select: { id: true },
     });
 
-    notifyAdminNewLead({ name, email, phone: phone || undefined, tourType: topic, message, source });
-    alertNewLead({ id: lead.id, name, email, phone, topic, source, message });
+    notifyAdminNewLead({ name, email, tourType: topic, message, source });
+    alertNewLead({ id: lead.id, name, email, phone: null, topic, source, message });
 
     return NextResponse.json({ success: true });
   } catch (error) {
