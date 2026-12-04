@@ -97,6 +97,7 @@ export default function Header() {
     // ready to launch. It lives in git history.
     { href: '/#who-we-serve', label: t('whoWeServe'), anchor: '#who-we-serve' },
     { href: '/courses', label: t('courses') },
+    { href: '/prompts', label: t('prompts') },
     { href: '/faq', label: t('faq') },
     { href: '/contact', label: t('contact') },
   ];
@@ -120,8 +121,8 @@ export default function Header() {
   ].join(' ');
 
   const linkClass = overDarkHero
-    ? 'font-display text-[13px] font-medium text-white/85 transition-colors hover:text-white'
-    : 'font-display text-[13px] font-medium text-ink-muted transition-colors hover:text-navy';
+    ? 'whitespace-nowrap font-display text-[13px] font-medium text-white/85 transition-colors hover:text-white'
+    : 'whitespace-nowrap font-display text-[13px] font-medium text-ink-muted transition-colors hover:text-navy';
 
   /** Same-page anchors: drive Lenis rather than letting the browser jump. */
   const onAnchorClick = (e: React.MouseEvent, anchor?: string) => {
@@ -172,7 +173,7 @@ export default function Header() {
 
           {/* Desktop nav from lg up: seven links plus the language switcher don't
               fit at md, so tablets get the menu button instead. */}
-          <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label={a('mainNav')}>
+          <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7" aria-label={a('mainNav')}>
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -190,7 +191,7 @@ export default function Header() {
             <LocaleSwitcher tone={overDarkHero ? 'dark' : 'light'} />
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             {session ? (
               /* Signed in: identity + account actions behind an avatar, rather
                  than a growing row of bare text links. */
@@ -206,7 +207,7 @@ export default function Header() {
           </div>
 
           <button
-            className={`p-2 transition-colors lg:hidden ${
+            className={`p-2 transition-colors xl:hidden ${
               overDarkHero ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-navy'
             }`}
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -218,7 +219,7 @@ export default function Header() {
         </div>
 
         {mobileOpen && (
-          <div className="flex flex-col gap-1 border-t border-hairline py-3 lg:hidden">
+          <div className="flex flex-col gap-1 border-t border-hairline py-3 xl:hidden">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

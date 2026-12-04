@@ -108,6 +108,7 @@ type MetaKey =
   | 'courses'
   | 'faq'
   | 'contact'
+  | 'prompts'
   | 'privacy'
   | 'terms'
   | 'login'

@@ -17,7 +17,8 @@
     "account": "Account",
     "services": "Services",
     "ai": "AI",
-    "contact": "Contact"
+    "contact": "Contact",
+    "prompts": "Prompts"
   },
   "hero": {
     "eyebrow": "AI Consulting · Applications · Training",
@@ -207,7 +208,8 @@
       "terms": "Terms",
       "services": "Services",
       "ai": "AI & Automation",
-      "contact": "Contact us"
+      "contact": "Contact us",
+      "prompts": "Prompt library"
     },
     "contact": "Contact",
     "contactEmail": "Email",
@@ -2155,6 +2157,10 @@
     "contact": {
       "title": "Contact — FutureLine.ai",
       "description": "Talk to FutureLine about AI consulting, custom applications and training. WhatsApp, email or phone, from Muscat, Oman."
+    },
+    "prompts": {
+      "title": "Motion Prompt Library — FutureLine.ai",
+      "description": "55 free, copy-ready prompts for making motion videos with Claude: product UI, charts, kinetic type, particles, characters and more."
     }
   },
   "notFound": {
@@ -2270,5 +2276,75 @@
     "sentTitle": "You're on the list",
     "sentBody": "We will email you as soon as the course opens.",
     "error": "Something went wrong. Please try again."
+  },
+  "promptLibrary": {
+    "eyebrow": "Prompt library · {count} prompts · free",
+    "heading": "Motion prompts",
+    "lede": "Copy-ready prompts for making motion videos with Claude: product UI, charts, kinetic type, particles, characters and more. Every prompt is original and free to use in your own projects.",
+    "step1": "Pick a prompt",
+    "step2": "Fill in the [BLANKS]",
+    "step3": "Copy it into Claude",
+    "englishNote": "Tip: ask Claude for a quick preview first, then tune the timing.",
+    "searchLabel": "Search prompts",
+    "searchPlaceholder": "Search: chart, phone, loop, logo…",
+    "formatsLabel": "Filter by format",
+    "allFormats": "All formats",
+    "categoriesLabel": "Filter by category",
+    "all": "All",
+    "surprise": "Surprise me",
+    "showingAll": "Showing all {total} prompts",
+    "showing": "Showing {count} of {total} prompts",
+    "noMatch": "No prompts match that.",
+    "clearFilters": "Clear filters",
+    "blanksToFill": "{count, plural, one {# blank to fill} other {# blanks to fill}}",
+    "readyToPaste": "Ready to paste",
+    "copy": "Copy",
+    "copyNamed": "Copy prompt: {title}",
+    "copied": "Copied",
+    "copyPrompt": "Copy prompt",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "copyFailed": "Couldn't copy. Select the prompt text and copy it by hand.",
+    "trackLength": "Track length",
+    "seconds": "{n}s",
+    "loopSeconds": "{n}s loop",
+    "specNo": "No.",
+    "specFormat": "Format",
+    "specLength": "Length",
+    "specCategory": "Category",
+    "specBlanks": "Blanks",
+    "none": "None",
+    "close": "Close",
+    "prev": "Previous prompt",
+    "next": "Next prompt",
+    "fillBlanks": "Fill in the blanks",
+    "clearFills": "Clear",
+    "fillsHint": "Saved on this device, so a brand name you type once carries over to other prompts.",
+    "renderWith": "Render with",
+    "targets": {
+      "any": "Any tool",
+      "html": "HTML + GSAP",
+      "remotion": "Remotion",
+      "hyperframes": "HyperFrames"
+    },
+    "promptHeading": "Prompt",
+    "words": "{count, plural, one {# word} other {# words}}",
+    "courseTitle": "Learn to make these in the Motion Graphics with AI course",
+    "courseBody": "Step-by-step lessons on turning prompts like these into finished videos with Claude.",
+    "studentCardTitle": "Motion prompt library",
+    "studentCardBody": "{count} copy-ready prompts to practise with. Fill in the blanks and paste into Claude.",
+    "categories": {
+      "product-ui": "Product UI",
+      "phone": "Phone",
+      "charts": "Charts",
+      "diagrams": "Diagrams",
+      "kinetic-type": "Kinetic type",
+      "shapes": "Shapes",
+      "particles": "Particles",
+      "characters": "Characters",
+      "photos": "Photos",
+      "music": "Music",
+      "code": "Code"
+    }
   }
 }

@@ -74,6 +74,7 @@ export default async function Footer() {
               { label: t('links.consulting'), href: '/get-started?pillar=consulting' },
               { label: t('links.applications'), href: '/get-started?pillar=applications' },
               { label: t('links.training'), href: '/courses' },
+              { label: t('links.prompts'), href: '/prompts' },
               { label: t('links.services'), href: '/services' },
               { label: t('links.ai'), href: '/ai' },
             ]}
