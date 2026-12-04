@@ -4,8 +4,8 @@ import { getGalleryPhotos, type GalleryCard } from '@/lib/gallery';
 /**
  * The always-moving strip of workshop and course photos under the home hero
  * (Admin > Banner Photos). Pure CSS: the photo list is drawn twice and slid
- * left by half its width, so the loop has no seam. It pauses on hover, and
- * under reduced motion it stands still and scrolls by hand instead. Renders
+ * left by half its width, so the loop has no seam. It keeps moving under the
+ * mouse; under reduced motion it stands still and scrolls by hand instead. Renders
  * nothing until at least one photo is published.
  */
 
@@ -44,14 +44,14 @@ export async function PhotoBanner() {
       <p className="mb-6 px-6 text-center font-display text-sm font-semibold uppercase tracking-[0.3em] text-teal-ink">{t('eyebrow')}</p>
       <div
         dir="ltr"
-        className="group overflow-hidden motion-reduce:overflow-x-auto"
+        className="overflow-hidden motion-reduce:overflow-x-auto"
         style={{
           maskImage: 'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)',
           WebkitMaskImage: 'linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)',
         }}
       >
         <ul
-          className="flex w-max motion-safe:animate-marquee-left group-hover:[animation-play-state:paused]"
+          className="flex w-max motion-safe:animate-marquee-left"
           style={{ animationDuration: `${lap.length * SECONDS_PER_CARD}s` }}
         >
           {lap.map((p, i) => card(p, `a${i}`, i >= photos.length))}
