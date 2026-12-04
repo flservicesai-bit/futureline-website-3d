@@ -8,6 +8,8 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
+import { getPublicContact } from '@/lib/brand';
+import { ContactList, SocialRow } from '@/components/contact/ContactLinks';
 
 interface FooterColProps {
   title: string;
@@ -41,11 +43,12 @@ export default async function Footer() {
   const t = await getTranslations('footer');
   const a = await getTranslations('a11y');
   const year = new Date().getFullYear();
+  const contact = await getPublicContact();
 
   return (
     <footer className="border-t border-hairline bg-canvas-alt px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-5">
           <div className="md:col-span-2">
             <Link href="/" className="mb-4 inline-flex items-center gap-2.5" aria-label={a('home')}>
               <Image
@@ -62,7 +65,7 @@ export default async function Footer() {
             <p className="max-w-xs font-display text-base font-semibold text-navy">
               {t('tagline')}
             </p>
-            <p className="mt-5 text-sm text-ink-muted">{t('location')}</p>
+            <SocialRow socials={contact.socials} className="mt-6" />
           </div>
 
           <FooterCol
@@ -83,8 +86,20 @@ export default async function Footer() {
               { label: t('links.whoWeServe'), href: '/#who-we-serve' },
               { label: t('links.faq'), href: '/faq' },
               { label: t('links.readiness'), href: '/audit' },
+              { label: t('links.contact'), href: '/contact' },
             ]}
           />
+
+          <div>
+            <h3 className="mb-5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
+              {t('contact')}
+            </h3>
+            <ContactList
+              contact={contact}
+              location={t('location')}
+              labels={{ email: t('contactEmail'), whatsapp: t('contactWhatsapp'), phone: t('contactPhone'), address: t('contactAddress') }}
+            />
+          </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-hairline pt-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">

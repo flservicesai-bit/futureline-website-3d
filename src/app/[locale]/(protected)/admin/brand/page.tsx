@@ -1,17 +1,30 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { Palette, Save, Mail, Landmark } from 'lucide-react';
+import { Palette, Save, Mail, Phone } from 'lucide-react';
+
+const CONTACT_INPUTS = [
+  { key: 'contactWhatsapp', label: 'WhatsApp number', placeholder: '9XXX XXXX', hint: 'Opens a WhatsApp chat. Omani numbers can be typed without +968.' },
+  { key: 'contactPhone', label: 'Phone number', placeholder: '9XXX XXXX', hint: 'Shown as a tap-to-call link.' },
+  { key: 'contactAddress', label: 'Address', placeholder: 'Muscat, Sultanate of Oman', hint: 'Leave empty to show "Muscat, Sultanate of Oman".', wide: true },
+  { key: 'instagramUrl', label: 'Instagram', placeholder: 'https://instagram.com/…' },
+  { key: 'linkedinUrl', label: 'LinkedIn', placeholder: 'https://linkedin.com/company/…' },
+  { key: 'youtubeUrl', label: 'YouTube', placeholder: 'https://youtube.com/@…' },
+  { key: 'tiktokUrl', label: 'TikTok', placeholder: 'https://tiktok.com/@…' },
+  { key: 'xUrl', label: 'X (Twitter)', placeholder: 'https://x.com/…' },
+] as const;
+const EMPTY_CONTACT = Object.fromEntries(CONTACT_INPUTS.map((f) => [f.key, ''])) as Record<(typeof CONTACT_INPUTS)[number]['key'], string>;
 
 export default function BrandSettingsPage() {
   // Colours start valid: an empty value in <input type="color"> logs a console warning until the fetch lands.
-  const [settings, setSettings] = useState({ companyName: '', tagline: '', primaryColor: '#011C41', accentColor: '#1466DE', logo: '', contactEmail: '', tourismEmail: '', bankPayee: '', receiptWhatsapp: '' });
+  const [settings, setSettings] = useState({ companyName: '', tagline: '', primaryColor: '#011C41', accentColor: '#1466DE', logo: '', contactEmail: '', tourismEmail: '', bankPayee: '', receiptWhatsapp: '', ...EMPTY_CONTACT });
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     // An error response is an { error } object, not settings: keep the defaults.
     fetch('/api/admin/settings/brand').then(r => (r.ok ? r.json() : null)).then(data => {
-      if (data) setSettings(data);
+      // Optional contact fields come back as null; the inputs need strings.
+      if (data) setSettings({ ...data, ...Object.fromEntries(CONTACT_INPUTS.map((f) => [f.key, data[f.key] ?? ''])) });
     });
   }, []);
 
@@ -31,6 +44,7 @@ export default function BrandSettingsPage() {
         tourismEmail: settings.tourismEmail,
         bankPayee: settings.bankPayee,
         receiptWhatsapp: settings.receiptWhatsapp,
+        ...Object.fromEntries(CONTACT_INPUTS.map((f) => [f.key, settings[f.key]])),
       }),
     });
     setLoading(false);
@@ -102,7 +116,7 @@ export default function BrandSettingsPage() {
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-ink-muted mb-1.5">Contact Email (Services)</label>
               <input type="email" value={settings.contactEmail} onChange={e => setSettings({...settings, contactEmail: e.target.value})} className="w-full bg-canvas-card border border-hairline rounded-lg px-3 py-2 text-sm text-ink-muted placeholder:text-ink-muted focus:outline-none focus:border-teal-500/50" placeholder="contact@example.com" />
-              <p className="text-xs text-ink-muted mt-1">Used on Services and Digitalisation pages</p>
+              <p className="text-xs text-ink-muted mt-1">Shown in the footer, on the Contact page, and on the Services pages</p>
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-ink-muted mb-1.5">Contact Email (Tourism)</label>
@@ -112,27 +126,31 @@ export default function BrandSettingsPage() {
           </div>
         </div>
 
+        {/* Bank transfer was retired for card payment (OMPay), so its fields
+            are no longer edited here; the columns stay in the database. */}
         <div className="border-t border-hairline pt-6 mt-2">
           <div className="flex items-center gap-4 p-4 bg-canvas-card border border-hairline rounded-xl mb-6">
             <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-blue-600 rounded-xl flex items-center justify-center">
-              <Landmark className="text-navy" size={22} />
+              <Phone className="text-navy" size={22} />
             </div>
             <div>
-              <div className="font-semibold text-navy">Bank Transfer</div>
-              <div className="text-sm text-ink-muted">Shown to customers who pay for a course by bank transfer</div>
+              <div className="font-semibold text-navy">Contact &amp; Social</div>
+              <div className="text-sm text-ink-muted">Shown in the website footer and on the Contact page. Leave a box empty to hide it.</div>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-ink-muted mb-1.5">Pay To</label>
-              <input value={settings.bankPayee} onChange={e => setSettings({...settings, bankPayee: e.target.value})} className="w-full bg-canvas-card border border-hairline rounded-lg px-3 py-2 text-sm text-ink-muted placeholder:text-ink-muted focus:outline-none focus:border-teal-500/50" placeholder="Name, account or phone" />
-              <p className="text-xs text-ink-muted mt-1">Exactly as customers should see it</p>
-            </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-ink-muted mb-1.5">Receipt WhatsApp Number</label>
-              <input value={settings.receiptWhatsapp} onChange={e => setSettings({...settings, receiptWhatsapp: e.target.value})} className="w-full bg-canvas-card border border-hairline rounded-lg px-3 py-2 text-sm text-ink-muted placeholder:text-ink-muted focus:outline-none focus:border-teal-500/50" />
-              <p className="text-xs text-ink-muted mt-1">Customers send their payment receipt here</p>
-            </div>
+            {CONTACT_INPUTS.map((f) => (
+              <div key={f.key} className={'wide' in f && f.wide ? 'md:col-span-2' : ''}>
+                <label className="block text-xs font-bold uppercase tracking-widest text-ink-muted mb-1.5">{f.label}</label>
+                <input
+                  value={settings[f.key] ?? ''}
+                  onChange={(e) => setSettings({ ...settings, [f.key]: e.target.value })}
+                  className="w-full bg-canvas-card border border-hairline rounded-lg px-3 py-2 text-sm text-ink-muted placeholder:text-ink-muted focus:outline-none focus:border-teal-500/50"
+                  placeholder={f.placeholder}
+                />
+                {'hint' in f && <p className="text-xs text-ink-muted mt-1">{f.hint}</p>}
+              </div>
+            ))}
           </div>
         </div>
 

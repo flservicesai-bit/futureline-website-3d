@@ -98,6 +98,7 @@ export default function Header() {
     { href: '/#who-we-serve', label: t('whoWeServe'), anchor: '#who-we-serve' },
     { href: '/courses', label: t('courses') },
     { href: '/faq', label: t('faq') },
+    { href: '/contact', label: t('contact') },
   ];
 
   // `fl-light` is what defines the glass variables (--fl-glass-*), and they are

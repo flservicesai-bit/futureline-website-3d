@@ -23,7 +23,7 @@ export default function NewCoursePage() {
     courseFormat: 'COHORT', scheduleStatus: 'SCHEDULED',
     price: '', discountPrice: '', durationHours: '',
     startDate: '', endDate: '', seatCapacity: '', location: '',
-    instructorId: '', status: 'DRAFT', marketingVideoUrl: '',
+    instructorId: '', status: 'DRAFT', comingSoon: false, marketingVideoUrl: '',
     // Featured-slot fields. Defaults stay empty so a new course is
     // unfeatured until admin opts in.
     featuredSlot: '',
@@ -253,6 +253,22 @@ export default function NewCoursePage() {
               <option value="PUBLISHED">Published</option>
               <option value="ARCHIVED">Archived</option>
             </select>
+          </div>
+          <div className="md:col-span-2">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-hairline bg-canvas-card p-4">
+              <input
+                type="checkbox"
+                checked={!!form.comingSoon}
+                onChange={(e) => setForm((prev: typeof form) => ({ ...prev, comingSoon: e.target.checked }))}
+                className="mt-0.5 h-4 w-4 accent-teal-500"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-navy">Coming soon</span>
+                <span className="mt-0.5 block text-xs text-ink-muted">
+                  Publish it to show a blurred &ldquo;Coming soon&rdquo; card with a notify-me form. Nobody can buy or enrol until you switch this off.
+                </span>
+              </span>
+            </label>
           </div>
           {/* Feature on /courses — same slot system as edit form. Newest
               assignment wins (API transactionally clears the prior holder).

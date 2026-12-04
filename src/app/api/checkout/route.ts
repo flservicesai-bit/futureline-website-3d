@@ -129,6 +129,10 @@ export async function POST(req: Request) {
     if (!course || course.status !== 'PUBLISHED' || course.approvalStatus !== 'APPROVED') {
       return NextResponse.json({ error: 'Course not found' }, { status: 404 });
     }
+    // Coming soon: visible, but not for sale or enrolment yet.
+    if (course.comingSoon) {
+      return NextResponse.json({ error: 'This course is coming soon and is not open yet.' }, { status: 409 });
+    }
 
     const existing = await prisma.enrollment.findUnique({
       where: { userId_courseId: { userId: session.user.id, courseId } },

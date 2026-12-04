@@ -85,7 +85,8 @@ export default async function CoursesPage({
           ? { where: { userId: session.user.id }, select: { id: true } }
           : false,
       },
-      orderBy: { createdAt: 'desc' },
+      // Open courses first, coming-soon ones after them.
+      orderBy: [{ comingSoon: 'asc' }, { createdAt: 'desc' }],
     }),
     prisma.course.findMany({
       where: baseFilter,

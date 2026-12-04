@@ -78,6 +78,9 @@ model Course {
   thumbnail          String?
   marketingVideoUrl  String?
   status             CourseStatus        @default(DRAFT)
+  // Shown in the catalogue as a blurred "Coming soon" card with a notify-me
+  // form instead of checkout. Admin > Courses toggles it.
+  comingSoon         Boolean             @default(false)
   approvalStatus     ApprovalStatus      @default(APPROVED)
   rejectionReason    String?
   // Featured slot on the home-page NeuralPathway scene. Values 1, 2,
@@ -230,6 +233,15 @@ model BrandSettings {
   // WhatsApp number they send the receipt to. Admin > Brand edits both.
   bankPayee       String  @default("Musab Al Sabahi, 96532326")
   receiptWhatsapp String  @default("96532326")
+  // Public contact details (footer and /contact). Empty ones are hidden.
+  contactPhone    String?
+  contactWhatsapp String?
+  contactAddress  String?
+  instagramUrl    String?
+  linkedinUrl     String?
+  youtubeUrl      String?
+  tiktokUrl       String?
+  xUrl            String?
 }
 
 model AISettings {

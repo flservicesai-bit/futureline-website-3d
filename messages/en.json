@@ -16,7 +16,8 @@
     "signOut": "Sign out",
     "account": "Account",
     "services": "Services",
-    "ai": "AI"
+    "ai": "AI",
+    "contact": "Contact"
   },
   "hero": {
     "eyebrow": "AI Consulting · Applications · Training",
@@ -205,8 +206,14 @@
       "privacy": "Privacy",
       "terms": "Terms",
       "services": "Services",
-      "ai": "AI & Automation"
-    }
+      "ai": "AI & Automation",
+      "contact": "Contact us"
+    },
+    "contact": "Contact",
+    "contactEmail": "Email",
+    "contactWhatsapp": "WhatsApp",
+    "contactPhone": "Phone",
+    "contactAddress": "Address"
   },
   "getStarted": {
     "eyebrow": "Get started",
@@ -2144,6 +2151,10 @@
     "getStartedConfirm": {
       "title": "Your request — Get Started — FutureLine.ai",
       "description": "Sending your request to the FutureLine team."
+    },
+    "contact": {
+      "title": "Contact — FutureLine.ai",
+      "description": "Talk to FutureLine about AI consulting, custom applications and training. WhatsApp, email or phone, from Muscat, Oman."
     }
   },
   "notFound": {
@@ -2228,5 +2239,36 @@
     "mainNav": "Main",
     "toggleMenu": "Toggle menu",
     "progress": "Progress"
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "heading": "Talk to us",
+    "lede": "Questions about a course, a project, or where AI fits in your business? Reach us whichever way suits you. We usually reply within one working day.",
+    "whatsapp": "WhatsApp",
+    "whatsappNote": "The quickest way to reach us.",
+    "email": "Email",
+    "emailNote": "For proposals, documents and anything detailed.",
+    "phone": "Phone",
+    "phoneNote": "Sunday to Thursday, working hours.",
+    "location": "Location",
+    "locationNote": "We work with clients across Oman and the GCC.",
+    "followUs": "Follow us",
+    "projectTitle": "Start a project",
+    "projectBody": "Tell us what you need and we will come back with a plan.",
+    "coursesTitle": "Ask about a course",
+    "coursesBody": "Group training, dates, or which course fits you."
+  },
+  "comingSoon": {
+    "badge": "Coming soon",
+    "cardCta": "Notify me",
+    "heading": "This course is on its way",
+    "formLede": "Leave your name and email and we will tell you as soon as it opens, before anyone else.",
+    "name": "Name",
+    "email": "Email",
+    "submit": "Notify me",
+    "sending": "Sending…",
+    "sentTitle": "You're on the list",
+    "sentBody": "We will email you as soon as the course opens.",
+    "error": "Something went wrong. Please try again."
   }
 }

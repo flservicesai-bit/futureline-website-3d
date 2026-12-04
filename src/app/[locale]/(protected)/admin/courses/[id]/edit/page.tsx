@@ -284,6 +284,23 @@ export default function EditCoursePage() {
               <option value="ARCHIVED">Archived</option>
             </select>
           </div>
+          <div className="md:col-span-2">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-hairline bg-canvas-card p-4">
+              <input
+                type="checkbox"
+                checked={!!form.comingSoon}
+                onChange={(e) => setForm((prev: any) => ({ ...prev, comingSoon: e.target.checked }))}
+                className="mt-0.5 h-4 w-4 accent-teal-500"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-navy">Coming soon</span>
+                <span className="mt-0.5 block text-xs text-ink-muted">
+                  The course shows on the site blurred with a &ldquo;Coming soon&rdquo; badge. Visitors can ask to be notified
+                  (they become leads), but nobody can buy or enrol until you switch this off. The course must also be Published to appear.
+                </span>
+              </span>
+            </label>
+          </div>
           {/* Feature on /courses — maps to the 3 admin-controlled positions
               in the /courses page's NeuralPathway scene (moved off the home
               page — label/copy updated to match, field name unchanged).

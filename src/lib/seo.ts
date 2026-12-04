@@ -107,6 +107,7 @@ type MetaKey =
   | 'getStarted'
   | 'courses'
   | 'faq'
+  | 'contact'
   | 'privacy'
   | 'terms'
   | 'login'
