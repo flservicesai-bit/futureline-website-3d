@@ -109,6 +109,7 @@ type MetaKey =
   | 'faq'
   | 'contact'
   | 'prompts'
+  | 'projects'
   | 'privacy'
   | 'terms'
   | 'login'
