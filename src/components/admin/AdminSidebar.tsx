@@ -3,7 +3,7 @@ import { Link } from '@/i18n/routing';
 
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
-import { LayoutDashboard, BookOpen, FileText, Briefcase, Users, ShoppingCart, GraduationCap, Brain, Palette, Star, MessageSquare, LogOut, Home, UserCheck, Zap, Mail, Settings, Banknote, Youtube } from 'lucide-react';
+import { LayoutDashboard, BookOpen, FileText, Briefcase, Users, ShoppingCart, GraduationCap, Brain, Palette, Star, MessageSquare, LogOut, Home, UserCheck, Zap, Mail, Settings, Banknote, Youtube, Images } from 'lucide-react';
 
 const links = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -20,6 +20,7 @@ const links = [
   { href: '/admin/automation', label: 'Automation', icon: Zap },
   { href: '/admin/testimonials', label: 'Testimonials', icon: Star },
   { href: '/admin/workshop-videos', label: 'Workshop Videos', icon: Youtube },
+  { href: '/admin/gallery', label: 'Banner Photos', icon: Images },
   { href: '/admin/ai-settings', label: 'AI Settings', icon: Brain },
   { href: '/admin/brand', label: 'Brand Settings', icon: Palette },
   { href: '/admin/settings', label: 'Security Settings', icon: Settings },

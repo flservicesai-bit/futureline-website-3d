@@ -6,6 +6,7 @@ import { ThreeActStory } from '@/components/sections/ThreeActStory';
 import { DifferentiatorStrip } from '@/components/sections/DifferentiatorStrip';
 import { WhoWeServe } from '@/components/sections/WhoWeServe';
 import { WorkshopVideos } from '@/components/sections/WorkshopVideos';
+import { PhotoBanner } from '@/components/sections/PhotoBanner';
 
 // Note: this page used to be force-dynamic solely because NeuralPathway's
 // featured-course Prisma read lived here. NeuralPathway (+ that query) has
@@ -36,7 +37,7 @@ import { WorkshopVideos } from '@/components/sections/WorkshopVideos';
 
 export const generateMetadata = metadataFor('home', '');
 
-// The workshop videos come from the database: rebuilt at most every 5 minutes,
+// The workshop videos and banner photos come from the database: rebuilt at most every 5 minutes,
 // and straight away when an admin changes them (revalidateWorkshopPages).
 export const revalidate = 300;
 
@@ -58,6 +59,7 @@ export default async function Home() {
       </div>
 
       <div className="relative z-10">
+        <PhotoBanner />
         <ThreeActStory />
         <DifferentiatorStrip />
         <WhoWeServe />

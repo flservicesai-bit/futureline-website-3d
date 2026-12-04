@@ -227,6 +227,23 @@ model PageView {
   @@index([createdAt])
 }
 
+/// Photos from our workshops and courses for the moving banner under the home
+/// hero. The file is a compressed WebP under private/gallery (see lib/gallery).
+model GalleryPhoto {
+  id        String   @id @default(cuid())
+  file      String   @unique
+  width     Int
+  height    Int
+  bytes     Int
+  caption   String?
+  captionAr String?
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([published, sortOrder])
+}
+
 model WorkshopVideo {
   id        String   @id @default(cuid())
   youtubeId String   @unique
