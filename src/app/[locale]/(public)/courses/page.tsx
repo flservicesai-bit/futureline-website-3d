@@ -8,6 +8,7 @@ import { metadataFor } from '@/lib/seo';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
+import { WorkshopVideos } from '@/components/sections/WorkshopVideos';
 import { CourseCard, courseCardSelect } from '@/components/courses/CourseCard';
 import { AutoSubmitSelect } from '@/components/courses/AutoSubmitSelect';
 
@@ -278,6 +279,8 @@ export default async function CoursesPage({
           )}
         </div>
       </section>
+
+      <WorkshopVideos className="border-t border-hairline" />
 
       {/* ── For teams — custom training band ── */}
       <section

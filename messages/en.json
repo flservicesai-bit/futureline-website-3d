@@ -2346,5 +2346,14 @@
       "music": "Music",
       "code": "Code"
     }
+  },
+  "workshops": {
+    "eyebrow": "Inside our workshops",
+    "heading": "See us in action",
+    "lede": "Moments from our AI workshops and training sessions. Pick any video to watch it here.",
+    "hint": "Drag to spin · click a video to play",
+    "play": "Play video: {title}",
+    "close": "Close",
+    "youtube": "YouTube"
   }
 }
