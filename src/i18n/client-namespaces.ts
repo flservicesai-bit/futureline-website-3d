@@ -31,6 +31,7 @@ export const CLIENT_NAMESPACES = [
   'serviceForm',
   'story',
   'visionMission',
+  'workshops',
 ] as const;
 
 export function clientMessages(messages: Record<string, unknown>) {

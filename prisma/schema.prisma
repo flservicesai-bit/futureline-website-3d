@@ -210,6 +210,20 @@ model InstructorEarning {
   @@index([courseId])
 }
 
+/// A YouTube video from one of our workshops, shown floating on the home and
+/// courses pages. Admin > Workshop Videos manages them.
+model WorkshopVideo {
+  id        String   @id @default(cuid())
+  youtubeId String   @unique
+  title     String
+  titleAr   String?
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([published, sortOrder])
+}
+
 model Testimonial {
   id        String   @id @default(cuid())
   name      String
