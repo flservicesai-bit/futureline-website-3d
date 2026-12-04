@@ -8,6 +8,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { HtmlLangSync } from '@/components/HtmlLangSync';
+import { PageViewTracker } from '@/components/PageViewTracker';
 import { clientMessages } from '@/i18n/client-namespaces';
 
 /** Pre-render both locale shells at build time. */
@@ -40,6 +41,7 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <HtmlLangSync locale={locale} />
+      <PageViewTracker />
       {children}
     </NextIntlClientProvider>
   );

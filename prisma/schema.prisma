@@ -212,6 +212,21 @@ model InstructorEarning {
 
 /// A YouTube video from one of our workshops, shown floating on the home and
 /// courses pages. Admin > Workshop Videos manages them.
+// One row per public page view, for the daily Telegram visitor report
+// (src/lib/visitor-report.ts). No cookies and no raw IPs: visitorId is a hash
+// of IP + browser + the day, so it counts unique visitors per day and cannot
+// follow anyone from one day to the next.
+model PageView {
+  id        String   @id @default(cuid())
+  path      String
+  referrer  String? // the referring site's host, e.g. google.com; null = direct
+  visitorId String
+  device    String // mobile | desktop
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
 model WorkshopVideo {
   id        String   @id @default(cuid())
   youtubeId String   @unique
