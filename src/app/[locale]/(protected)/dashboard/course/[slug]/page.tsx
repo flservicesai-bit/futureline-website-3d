@@ -3,11 +3,12 @@ import { prisma } from '@/lib/prisma';
 import { notFound, redirect } from 'next/navigation';
 import Header from '@/components/Header';
 import LessonViewer from '@/components/LessonViewer';
-import { ArrowLeft, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Sparkles, Users } from 'lucide-react';
 import { Link } from '@/i18n/routing';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { backfillLessonProgress, syncProgress } from '@/lib/progress';
 import { parseAttachments } from '@/lib/attachments';
+import { PROMPT_LIBRARY_COURSES, PROMPTS } from '@/lib/prompts';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,6 +47,8 @@ export default async function CourseLearnPage({ params }: { params: Promise<{ sl
 
   const moduleCount = new Set(course.lessons.map(l => l.moduleTitle)).size;
   const progress = Math.round(progressPercentage);
+  const tp = await getTranslations('promptLibrary');
+  const showPrompts = PROMPT_LIBRARY_COURSES.includes(course.slug);
 
   return (
     <>
@@ -83,6 +86,23 @@ export default async function CourseLearnPage({ params }: { params: Promise<{ sl
               </div>
               <span className="text-xs text-ink-muted font-bold tabular-nums shrink-0">{progress}%</span>
             </div>
+
+            {showPrompts && (
+              <Link
+                href="/prompts"
+                target="_blank"
+                className="group mt-6 flex items-center gap-4 rounded-xl border border-hairline bg-canvas-card p-4 transition-colors hover:border-teal/40"
+              >
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal-ink">
+                  <Sparkles size={18} aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-navy">{tp('studentCardTitle')}</span>
+                  <span className="mt-0.5 block text-xs text-ink-muted">{tp('studentCardBody', { count: PROMPTS.length })}</span>
+                </span>
+                <ArrowRight size={18} aria-hidden className="flex-shrink-0 text-teal-ink transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+              </Link>
+            )}
           </div>
 
           <LessonViewer

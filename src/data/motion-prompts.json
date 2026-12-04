@@ -1,0 +1,568 @@
+{
+  "version": 1,
+  "categories": [
+    { "id": "product-ui", "label": "Product UI" },
+    { "id": "phone", "label": "Phone" },
+    { "id": "charts", "label": "Charts" },
+    { "id": "diagrams", "label": "Diagrams" },
+    { "id": "kinetic-type", "label": "Kinetic type" },
+    { "id": "shapes", "label": "Shapes" },
+    { "id": "particles", "label": "Particles" },
+    { "id": "characters", "label": "Characters" },
+    { "id": "photos", "label": "Photos" },
+    { "id": "music", "label": "Music" },
+    { "id": "code", "label": "Code" }
+  ],
+  "prompts": [
+    {
+      "id": "dashboard-assembly",
+      "title": "Dashboard assembly reveal",
+      "category": "product-ui",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["saas", "dashboard", "kpi", "launch"],
+      "prompt": "Create a 12-second 16:9 motion video that assembles a SaaS dashboard for [PRODUCT NAME] piece by piece. Start on an empty off-white canvas with a faint 8px dot grid. 0–2s: the sidebar slides in from the left with a soft overshoot and its nav items stagger in 60ms apart. 2–5s: four KPI cards drop into a row and each counts up to its value with tabular numerals. 5–8s: a line chart draws itself left to right while a small tooltip rides the leading point. 8–10s: the camera pushes in 1.15x on the chart and a ring pulses on the peak. 10–12s: pull back, let everything settle, and fade in the logo lockup bottom-right. Use [BRAND COLOR] as the only accent, a clean geometric sans, 1px borders, 12px corner radii and soft layered shadows. Draw any icons as simple geometric glyphs."
+    },
+    {
+      "id": "feature-callout-tour",
+      "title": "Feature callout tour",
+      "category": "product-ui",
+      "format": "16:9",
+      "duration": 15,
+      "loop": false,
+      "tags": ["product tour", "cursor", "callouts", "demo"],
+      "prompt": "Build a 15-second 16:9 product tour for [PRODUCT NAME] that highlights three features: [FEATURE 1], [FEATURE 2] and [FEATURE 3]. Render a simplified app window (title bar with three dots, toolbar, content area) centered on a soft gradient backdrop. A custom cursor glides between targets along eased curves, never straight lines. For each feature: the cursor hovers, the target scales to 1.04 with a faint glow, a callout bubble with a one-line label springs out on a thin leader line, holds for 2.5s, then retracts. Between features the window pans so the next target sits near center. End with all three callouts visible at once, then collapse them into a single headline: “[TAGLINE]”. Ease the camera with cubic in-out and the callouts with a spring. Keep every label large enough to read on a phone."
+    },
+    {
+      "id": "pricing-odometer",
+      "title": "Pricing toggle odometer",
+      "category": "product-ui",
+      "format": "1:1",
+      "duration": 8,
+      "loop": true,
+      "tags": ["pricing", "toggle", "numbers", "loop"],
+      "prompt": "Animate a pricing section for [PRODUCT NAME] as a seamless 8-second 1:1 loop. Three plan cards (Starter, Pro, Team) sit side by side; the middle one is raised 16px with a [BRAND COLOR] border and a small “Most popular” tag. At 1s a Monthly/Yearly pill toggle slides its knob to Yearly. Every price rolls like an odometer: each digit column scrolls vertically to its new value with a 40ms stagger per digit, and a “Save 20%” chip pops in with a little squash and stretch. At 5s the toggle flips back and everything reverses so the last frame matches the first. Use tabular figures for prices, generous whitespace and a light neutral background."
+    },
+    {
+      "id": "onboarding-checklist",
+      "title": "Onboarding checklist completion",
+      "category": "product-ui",
+      "format": "9:16",
+      "duration": 10,
+      "loop": false,
+      "tags": ["onboarding", "checklist", "progress", "confetti"],
+      "prompt": "Make a 10-second 9:16 animation of an onboarding checklist being completed in [APP NAME]. A rounded card holds five setup steps (connect account, invite team, import data, set a goal, go live). Steps tick off about 1.3s apart: the empty circle fills with a stroke-drawn check, the label gets a strikethrough that draws left to right, and a progress bar at the top advances with an elastic ease. After the last step the card lifts with a shadow bloom, small rounded confetti in three tints of [BRAND COLOR] bursts from the progress bar, and the headline “You’re all set” types in. Hold the final frame for 1.5s. Light theme, friendly tone, 16px corners."
+    },
+    {
+      "id": "command-palette",
+      "title": "Command palette search",
+      "category": "product-ui",
+      "format": "16:9",
+      "duration": 9,
+      "loop": false,
+      "tags": ["command palette", "search", "dark mode", "keyboard"],
+      "prompt": "Create a 9-second 16:9 clip of a command palette in a dark-mode app. The app behind it is blurred and dimmed. At 0.5s the palette scales up from 0.96 with a quick fade. Keystrokes type “[SEARCH QUERY]” one character at a time with uneven, human timing (60–140ms per key). As each character lands, the result list filters live: non-matching rows collapse their height and matching characters inside each result highlight in [ACCENT COLOR]. The selection bar then slides down two rows, pauses, a press effect fires, and the palette dissolves into the destination screen with a zoom-through transition. Show keycap hints (⌘K, ↵, esc) in the palette footer."
+    },
+    {
+      "id": "floating-phone-scroll",
+      "title": "Floating phone scroll-through",
+      "category": "phone",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["mockup", "app", "3d tilt", "scroll"],
+      "prompt": "Build a 12-second 16:9 video of a phone mockup floating on a [BACKGROUND COLOR] backdrop with a soft contact shadow. Draw the phone yourself: rounded body, thin bezel, a pill-shaped camera cutout. The phone tilts slowly in 3D (rotateY from −18° to 12° across the clip) while its screen scrolls through [APP NAME]: a hero card, a horizontal carousel that swipes once, then a list that scrolls with momentum and a small overscroll bounce. On both sides, three short feature labels slide in on thin lines that point at the relevant UI. End with the phone centered and facing forward as the app icon lifts out of the screen and lands beside it."
+    },
+    {
+      "id": "notification-cascade",
+      "title": "Notification stack cascade",
+      "category": "phone",
+      "format": "9:16",
+      "duration": 8,
+      "loop": false,
+      "tags": ["lock screen", "notifications", "stack", "glass"],
+      "prompt": "Animate a 9:16 lock screen receiving a burst of notifications from [APP NAME]. Show a large clock and date over a blurred abstract wallpaper. From 1s, five frosted-glass banners drop in from the top every 0.6s; each new one pushes the stack down while older ones compress into a deck with decreasing scale and opacity. Every banner has an app glyph, a bold title, a one-line message and a “now” timestamp. At 5s the deck springs open into a list, then a tap ripple opens the top notification and the screen zooms into the app. Use clean system-style typography and keep motion snappy."
+    },
+    {
+      "id": "chat-conversation",
+      "title": "Chat conversation reveal",
+      "category": "phone",
+      "format": "9:16",
+      "duration": 14,
+      "loop": false,
+      "tags": ["chat", "messages", "story", "social"],
+      "prompt": "Create a 14-second 9:16 animated chat between two people inside a phone frame that shows how [PRODUCT NAME] solves a small everyday problem. Write a six-message conversation that ends on the product benefit. Before each bubble, show a typing indicator (three bouncing dots, 0.8–1.2s). Incoming bubbles grow from their left anchor corner; outgoing bubbles grow from the right in [BRAND COLOR]. The thread auto-scrolls smoothly as messages stack up. Fade in a read receipt under the last outgoing message, pop a reaction onto the final bubble, and close on a small end card under the phone with the product name."
+    },
+    {
+      "id": "home-screen-morph",
+      "title": "Home screen icon morph",
+      "category": "phone",
+      "format": "1:1",
+      "duration": 7,
+      "loop": true,
+      "tags": ["app icon", "logo reveal", "loop", "home screen"],
+      "prompt": "Make a seamless 7-second 1:1 loop of a phone home screen with a 4×5 grid of app icons drawn as colored rounded squares with simple geometric glyphs. At 1s the icons jiggle as if in edit mode. At 2s every icon except one flies outward off-screen along curved paths with staggered delays and light motion blur, while the remaining icon, the [APP NAME] icon in [BRAND COLOR], glides to center, scales up 4x and morphs its glyph into the full wordmark. Hold for a beat, then reverse the whole sequence so the loop is invisible. Use power3 easing throughout."
+    },
+    {
+      "id": "three-screen-carousel",
+      "title": "Three-screen feature carousel",
+      "category": "phone",
+      "format": "16:9",
+      "duration": 15,
+      "loop": false,
+      "tags": ["app store", "features", "carousel", "mockups"],
+      "prompt": "Build a 15-second 16:9 video with three phone screens of [APP NAME] side by side: onboarding, main feed and settings. They rise in one by one with a 0.2s stagger and land at slightly different heights. Then run a carousel: every 3 seconds the row slides left by one phone, the centered phone scales to 1.1 and its caption ([FEATURE 1], [FEATURE 2], [FEATURE 3]) fades in beneath it, while the side phones dim to 70%. Inside the centered phone, play one micro-interaction per feature (a toggle flipping, a card swiping away, a button press). Finish with all three phones fanning out like a hand of cards."
+    },
+    {
+      "id": "bar-chart-race",
+      "title": "Bar chart race",
+      "category": "charts",
+      "format": "16:9",
+      "duration": 20,
+      "loop": false,
+      "tags": ["data", "ranking", "race", "timeline"],
+      "prompt": "Create a 20-second 16:9 bar chart race showing [DATASET] from [START YEAR] to [END YEAR]. Show ten horizontal bars with labels on the left and live values at each bar tip. Interpolate smoothly between yearly data points; when one bar overtakes another, they swap places with an eased vertical slide. A large faded year counter sits bottom-right and ticks forward. Give each entity a fixed color from a muted ten-color palette so viewers can track it. Use tabular numerals, light gridlines at major units, and a title plus source line at the top. If I haven’t provided data, invent plausible sample data and label it “Illustrative data”."
+    },
+    {
+      "id": "annotated-line-story",
+      "title": "Annotated line chart story",
+      "category": "charts",
+      "format": "16:9",
+      "duration": 14,
+      "loop": false,
+      "tags": ["line chart", "annotations", "storytelling", "data"],
+      "prompt": "Animate a line chart that tells the story of [METRIC] over time. 0–1s: the axes draw in. 1–6s: the line draws left to right with a glowing leading dot and a soft gradient fill that follows beneath it. At three key moments the drawing pauses for 0.8s while an annotation appears (a dashed vertical marker, a small label card and a short note): [EVENT 1], [EVENT 2], [EVENT 3]. 6–10s: the y-axis rescales smoothly as the line climbs past the old maximum. 10–14s: zoom into the final value, which counts up in large type beside a percentage-change badge. Dark background, one accent color, a 1.5px line and nothing decorative that isn’t data."
+    },
+    {
+      "id": "donut-breakdown",
+      "title": "Donut breakdown",
+      "category": "charts",
+      "format": "1:1",
+      "duration": 9,
+      "loop": false,
+      "tags": ["donut", "percentages", "legend", "breakdown"],
+      "prompt": "Make a 9-second 1:1 animation of a donut chart that breaks [TOPIC] into five segments. Segments sweep in clockwise one after another with a slight overshoot, each in a different tint of [BRAND COLOR]. As each lands, its legend row slides in from the right and its percentage counts up. At 5s the largest segment pops outward by 12px and the center label switches to its value in big type. At 7s the whole donut spins once and settles. Make sure the percentages add up to 100 and keep an editorial layout with wide margins."
+    },
+    {
+      "id": "chart-type-morph",
+      "title": "Chart type morph",
+      "category": "charts",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["morph", "small multiples", "area chart", "bars"],
+      "prompt": "Build a 12-second 16:9 clip where a single dataset morphs through three chart types. Start with a grouped bar chart of quarterly [METRIC] for three series. At 3s the bars shrink into points at their tops and connect into lines. At 6s the lines fill downward into a stacked area chart. At 9s the stack splits apart into small multiples, one mini chart per series. Every transition must be a true shape interpolation, never a crossfade. Keep axes and labels consistent and give each series one color for the whole clip so viewers can follow it."
+    },
+    {
+      "id": "kpi-scoreboard",
+      "title": "Big-number results reel",
+      "category": "charts",
+      "format": "9:16",
+      "duration": 10,
+      "loop": false,
+      "tags": ["stats", "count up", "announcement", "social"],
+      "prompt": "Create a 10-second 9:16 social clip announcing [COMPANY]’s results. Three huge numbers stack vertically ([STAT 1], [STAT 2], [STAT 3]), each with a short label underneath. Each number counts up from zero with an ease-out so it decelerates into its final value, set in a bold condensed typeface. When a number lands, a thin underline sweeps beneath it and a tiny sparkline draws beside it. Space the stats 2.5s apart. The background is a slow drift between two dark tones. End on the company logo with a one-line caption."
+    },
+    {
+      "id": "architecture-flow",
+      "title": "System architecture flow",
+      "category": "diagrams",
+      "format": "16:9",
+      "duration": 15,
+      "loop": false,
+      "tags": ["architecture", "backend", "data flow", "blueprint"],
+      "prompt": "Animate a system architecture diagram for [SYSTEM NAME]. Boxes for the client, an API gateway, three services, a queue and a database appear in logical order, each drawing its border before it fills. Connectors draw as right-angled paths with rounded corners. Then animate the data: small glowing packets travel along the connectors to show one request moving from client to database and back, and each box pulses as a packet passes through it. Halfway through, a second flow in a different color shows an async job moving through the queue. Label every box in a monospace font. Blueprint look: dark navy background, faint grid, cyan and amber accents."
+    },
+    {
+      "id": "five-step-timeline",
+      "title": "Five-step process timeline",
+      "category": "diagrams",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["process", "timeline", "explainer", "steps"],
+      "prompt": "Create a horizontal timeline that explains how [PROCESS] works in five steps. A line draws from left to right; at each step a numbered node pops in, a simple geometric icon scales up above it and a two-line description fades in below. The camera tracks along the line so the active step stays centered while finished steps dim to 40%. At the end, pull back to show all five steps at once with a title above. Warm neutral palette with one highlight color reserved for the active node. If I don’t list the steps, write them for me."
+    },
+    {
+      "id": "venn-intersection",
+      "title": "Venn intersection explainer",
+      "category": "diagrams",
+      "format": "1:1",
+      "duration": 9,
+      "loop": false,
+      "tags": ["venn", "concept", "positioning", "explainer"],
+      "prompt": "Make a 9-second 1:1 Venn diagram showing that [CONCEPT] sits where [IDEA A], [IDEA B] and [IDEA C] overlap. Three translucent circles slide in from three directions and overlap with multiply blending so the intersections darken on their own. Each circle’s label types on. At 5s the center intersection glows, the circles lean slightly toward the middle, and the concept name appears in the center with a short underline swipe. Use three distinct but harmonious colors on a cream background."
+    },
+    {
+      "id": "growing-mind-map",
+      "title": "Growing mind map",
+      "category": "diagrams",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["mind map", "branches", "organic", "overview"],
+      "prompt": "Animate a mind map growing out of a central node labeled [CENTRAL TOPIC]. The center appears first as a pill with a soft glow. Five branches grow outward along curved paths, each ending in a subtopic node, and each subtopic then sprouts two or three smaller leaf nodes. The growth should feel organic: stagger the branches, vary the timing a little and ease with a gentle overshoot. The camera starts tight on the center and slowly pulls back to reveal the full map. Color-code each branch and keep node text short. If I don’t supply subtopics, generate sensible ones."
+    },
+    {
+      "id": "before-after-workflow",
+      "title": "Before/after workflow split",
+      "category": "diagrams",
+      "format": "16:9",
+      "duration": 14,
+      "loop": false,
+      "tags": ["comparison", "workflow", "split screen", "time saved"],
+      "prompt": "Create a split-screen comparison of a workflow before and after [PRODUCT NAME]. Left side, “Before”: a tangled flowchart of seven steps with crossing arrows, a stopwatch counting up to [OLD TIME], and red warning badges popping onto two bottlenecks. Right side, “After”: the same task as three clean steps that snap into a straight line, with a stopwatch stopping at [NEW TIME]. A vertical divider wipes from left to right to reveal the After side. End by fading out the left side and centering the three-step flow with the product name above it."
+    },
+    {
+      "id": "word-stack-slam",
+      "title": "Word stack slam",
+      "category": "kinetic-type",
+      "format": "9:16",
+      "duration": 8,
+      "loop": false,
+      "tags": ["typography", "punchy", "beat", "hook"],
+      "prompt": "Create an 8-second 9:16 kinetic typography piece for the line “[YOUR LINE]”. Split it into words. Each word slams in on a steady beat (every 0.45s) from a different direction, scaling from 1.6 to 1 with a hard ease-out and a two-frame white flash. The words build a tight justified block, with each line resized so it spans the full width. Alternate a heavy condensed sans with an italic serif for emphasis words. Once the line is complete, the block shakes once, then the letters scatter upward and fade. Black background, off-white type, and one accent color for the key word."
+    },
+    {
+      "id": "variable-font-wave",
+      "title": "Variable font wave",
+      "category": "kinetic-type",
+      "format": "16:9",
+      "duration": 6,
+      "loop": true,
+      "tags": ["variable font", "wave", "loop", "texture"],
+      "prompt": "Build a seamless 6-second loop of the word “[WORD]” set in a variable font with weight and width axes. Animate each letter’s weight and width on a sine wave offset by its index, so a ripple of boldness travels across the word and back. Repeat the word in seven rows, each offset in phase, to create a woven texture. Keep the color minimal: one row in [ACCENT COLOR], the rest in soft gray on near-black. The first and last frames must match exactly."
+    },
+    {
+      "id": "typewriter-quote",
+      "title": "Typewriter quote card",
+      "category": "kinetic-type",
+      "format": "1:1",
+      "duration": 10,
+      "loop": false,
+      "tags": ["quote", "typewriter", "marker", "paper"],
+      "prompt": "Animate a quote card for “[QUOTE]” by [AUTHOR]. Type it out character by character in a monospaced typewriter font, with uneven human timing and a blinking block cursor; punctuation causes a slightly longer pause. Let the camera drift a few pixels as the text grows. When the typing finishes, a marker swipe in [ACCENT COLOR] highlights the key phrase from behind, and the attribution slides in below in a small serif. Off-white paper background with fine grain."
+    },
+    {
+      "id": "marquee-tunnel",
+      "title": "Marquee tunnel",
+      "category": "kinetic-type",
+      "format": "16:9",
+      "duration": 8,
+      "loop": true,
+      "tags": ["marquee", "3d", "loop", "bold"],
+      "prompt": "Create a seamless 8-second loop where the phrase “[PHRASE]” repeats in bands of marquee text wrapped around the inside of a slowly rotating 3D cylinder, so the text surrounds the viewer like a tunnel. Alternate the scroll direction of each band, set everything in bold uppercase, and fade the bands as they recede using depth-based opacity. High contrast: black and [ACCENT COLOR] only. Use CSS 3D transforms or canvas, with no external assets."
+    },
+    {
+      "id": "letter-assembly",
+      "title": "Geometric letter assembly",
+      "category": "kinetic-type",
+      "format": "16:9",
+      "duration": 7,
+      "loop": false,
+      "tags": ["title", "construction", "geometric", "reveal"],
+      "prompt": "Make a 7-second title reveal for “[TITLE]”. Build each letter from simple geometric pieces (rectangles, quarter circles, triangles) that fly in from scattered positions and rotations and snap into the letterforms with a crisp spring. Pieces arrive in a sweeping left-to-right wave. Once assembled, the seams between pieces disappear so each letter looks solid, and the subtitle “[SUBTITLE]” fades up below. Flat colors on a bold [BACKGROUND COLOR] background."
+    },
+    {
+      "id": "modernist-tile-loop",
+      "title": "Modernist tile shuffle",
+      "category": "shapes",
+      "format": "1:1",
+      "duration": 8,
+      "loop": true,
+      "tags": ["geometric", "poster", "grid", "loop"],
+      "prompt": "Create a seamless 8-second 1:1 loop inspired by modernist poster design. A 3×3 grid of tiles each holds one primitive (circle, half circle, square, triangle or quarter arc) in red, yellow, blue, black or cream. Every second, a few tiles rotate 90° or swap shapes with a neighbor using a snappy back-in-out ease, so the composition keeps reshuffling yet always looks balanced. The final frame must match the first. Add a subtle paper grain overlay."
+    },
+    {
+      "id": "breathing-blob",
+      "title": "Breathing gradient blob",
+      "category": "shapes",
+      "format": "16:9",
+      "duration": 10,
+      "loop": true,
+      "tags": ["blob", "gradient", "hero background", "calm"],
+      "prompt": "Build a seamless 10-second loop of a large organic blob centered in frame. Drive its outline with smoothed noise so it slowly breathes and morphs. Fill it with a mesh-style gradient that drifts between [COLOR 1], [COLOR 2] and [COLOR 3], and place a blurred copy behind it as a glow. Overlay a thin outline that trails the blob slightly, like an echo. Keep the motion slow and calm enough to sit behind a website hero, and make the loop seamless by sampling the noise along a circle."
+    },
+    {
+      "id": "isometric-build",
+      "title": "Isometric block build",
+      "category": "shapes",
+      "format": "1:1",
+      "duration": 10,
+      "loop": false,
+      "tags": ["isometric", "blocks", "pastel", "construction"],
+      "prompt": "Animate isometric cubes building a small structure shaped like [WORD OR SHAPE]. Cubes drop in from above one at a time and squash slightly on landing; each has three shaded faces (light top, mid left, dark right). Build bottom to top and back to front. When the structure is complete, sweep a light across it, then make every cube pop outward a few pixels and back like a heartbeat. Pastel palette, soft long shadows, no outlines."
+    },
+    {
+      "id": "op-art-lines",
+      "title": "Op-art line sweep",
+      "category": "shapes",
+      "format": "16:9",
+      "duration": 8,
+      "loop": true,
+      "tags": ["op art", "lines", "wave", "monochrome"],
+      "prompt": "Create a seamless 8-second loop of a field of 60 vertical lines. A wave of rotation passes through them: each line tilts up to 45° as the wave reaches it and returns upright afterwards, producing an op-art shimmer. A second, slower wave modulates line length. Keep it monochrome on black with thin, crisp strokes, except for one line in [ACCENT COLOR] that travels across the field over the course of the loop."
+    },
+    {
+      "id": "transition-pack",
+      "title": "Shape transition pack",
+      "category": "shapes",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["transitions", "wipes", "reusable", "toolkit"],
+      "prompt": "Build four reusable scene transitions of 2–3 seconds each and play them back to back: (1) a circular iris that grows from the center to fill the frame, (2) diagonal stripes that sweep across and pull in the next color, (3) a grid of squares that flip in a checkerboard wave, (4) a liquid wipe with a wobbly leading edge. Each transition moves from one flat-color scene to the next, with a centered label naming the transition. Use [BRAND COLOR] plus two complementary tones. Structure the code so each transition is a standalone function I can reuse in other projects."
+    },
+    {
+      "id": "particle-logo-swarm",
+      "title": "Particle swarm logo",
+      "category": "particles",
+      "format": "16:9",
+      "duration": 10,
+      "loop": false,
+      "tags": ["particles", "logo", "swarm", "webgl"],
+      "prompt": "Create a 10-second 16:9 video where about 4,000 small particles drift through a calm noise field until, at 3s, they’re pulled into the shape of “[TEXT OR LOGO]” using points sampled from the rendered text. Give each particle its own delay and a slight curl so the formation feels like a swarm, not a tween. Hold the formed shape for 3s with a fine shimmer (each particle jitters by about 1px), then send a shockwave out from the center that scatters them back into the field. Canvas or WebGL with additive blending; [ACCENT COLOR] particles on near-black."
+    },
+    {
+      "id": "starfield-warp",
+      "title": "Starfield warp jump",
+      "category": "particles",
+      "format": "16:9",
+      "duration": 8,
+      "loop": false,
+      "tags": ["space", "warp", "speed", "intro"],
+      "prompt": "Animate a starfield that accelerates into a warp jump. 0–3s: slow drifting stars with depth parallax. 3–5s: speed ramps up exponentially, stars stretch into streaks radiating from the center, and a faint blue-white tint grows. 5–6s: a white flash. 6–8s: arrival, with speed dropping to a crawl as “[TITLE]” fades in at center. Use canvas with at least 1,500 stars, and fake motion blur through streak length rather than post-processing."
+    },
+    {
+      "id": "rising-embers",
+      "title": "Rising embers",
+      "category": "particles",
+      "format": "9:16",
+      "duration": 10,
+      "loop": true,
+      "tags": ["embers", "fire", "ambient", "loop"],
+      "prompt": "Make a seamless 10-second 9:16 loop of warm embers rising from the bottom of the frame. Each ember has a random size, a flickering brightness and a sideways drift from a gentle noise field, and fades out as it rises. A soft orange glow pools along the bottom edge. Center the text “[HEADLINE]” in the frame with a faint heat-shimmer distortion. Dark background, oranges and deep reds only."
+    },
+    {
+      "id": "dotted-globe-arcs",
+      "title": "Dotted globe connections",
+      "category": "particles",
+      "format": "1:1",
+      "duration": 12,
+      "loop": false,
+      "tags": ["globe", "network", "global", "arcs"],
+      "prompt": "Build a slowly rotating 3D globe made of dots (sample land masses if you can, otherwise use an evenly spaced sphere of points). Arcs launch between random points on the surface; each draws as a glowing curve that lifts off the globe and lands with a small ripple, with three or four arcs in flight at any moment. At 6s the line “[COMPANY] works in [NUMBER] countries” fades in below the globe. Dark background, cyan dots, [ACCENT COLOR] arcs, and a slow, steady rotation."
+    },
+    {
+      "id": "confetti-milestone",
+      "title": "Confetti milestone burst",
+      "category": "particles",
+      "format": "1:1",
+      "duration": 6,
+      "loop": false,
+      "tags": ["celebration", "confetti", "milestone", "physics"],
+      "prompt": "Create a 6-second celebratory clip for “[MILESTONE]”. At 0.5s two confetti cannons fire from the bottom corners. Pieces are a mix of rectangles, circles and squiggles in five colors; each tumbles in 3D (fake it with scaleX flips), slows from air resistance and falls under gravity. At 1s the milestone text pops in at center with a bouncy scale and a shine sweep across the letters. A second, smaller burst fires at 3s. The physics should feel real, never linear."
+    },
+    {
+      "id": "blob-mascot-hello",
+      "title": "Blob mascot hello",
+      "category": "characters",
+      "format": "1:1",
+      "duration": 6,
+      "loop": false,
+      "tags": ["mascot", "character", "squash and stretch", "greeting"],
+      "prompt": "Design and animate an original mascot for [BRAND NAME]: a soft rounded blob in [BRAND COLOR] with two dot eyes and a small smile, drawn in SVG. Over 6 seconds it pops up from the bottom of the frame with squash and stretch, blinks, tilts its head, waves a small nub arm, and a speech bubble reading “[GREETING]” grows from its side. Apply classic animation principles: anticipation before the pop, follow-through on the wave, and a subtle idle bob. Flat, friendly and minimal."
+    },
+    {
+      "id": "geometric-walk-cycle",
+      "title": "Geometric walk cycle",
+      "category": "characters",
+      "format": "16:9",
+      "duration": 8,
+      "loop": true,
+      "tags": ["walk cycle", "parallax", "illustration", "loop"],
+      "prompt": "Create an original character built from simple shapes (circle head, rounded-rectangle torso, capsule limbs) and give it a looping walk cycle with proper contact, down, passing and up poses. The character walks in place at center while the background scrolls in three parallax layers: distant hills, mid-ground buildings and a near fence. Add a scarf that trails behind with secondary motion. Flat illustration style in a four-color palette, and make the 8-second loop seamless."
+    },
+    {
+      "id": "robot-assistant-boot",
+      "title": "Robot assistant boot-up",
+      "category": "characters",
+      "format": "16:9",
+      "duration": 10,
+      "loop": false,
+      "tags": ["robot", "assistant", "intro", "expressions"],
+      "prompt": "Animate a small original robot assistant for [PRODUCT NAME]: a rounded screen-face head on a floating capsule body with a glowing ring beneath it. It boots up: the ring flickers on, the face shows a loading bar, then two rounded-rectangle eyes appear, blink and glance around. It floats toward the camera, cycles through three quick expressions on its screen (happy, thinking, wink), and gestures toward a text panel that reads “[INTRO LINE]”. Keep a gentle hovering idle motion throughout. Clean and modern on a dark background."
+    },
+    {
+      "id": "face-expression-morph",
+      "title": "Face expression morph",
+      "category": "characters",
+      "format": "9:16",
+      "duration": 8,
+      "loop": false,
+      "tags": ["expressions", "morph", "captions", "svg"],
+      "prompt": "Make an 8-second 9:16 clip of one round, original cartoon face moving through five expressions in sync with captions: curious, surprised, laughing, thinking, delighted. Morph the features between expressions (eye shape, brow angle, mouth path) instead of cutting, and squash-and-stretch the whole head at each change. A bold caption sits below for each beat of the story: [CAPTION 1], [CAPTION 2], [CAPTION 3], [CAPTION 4], [CAPTION 5]. Draw everything as SVG paths; don’t use emoji fonts."
+    },
+    {
+      "id": "tail-chase-loader",
+      "title": "Tail-chasing loader",
+      "category": "characters",
+      "format": "1:1",
+      "duration": 4,
+      "loop": true,
+      "tags": ["loader", "animal", "playful", "loop"],
+      "prompt": "Create a seamless 4-second loop of an original cartoon [ANIMAL] chasing its own tail in a circle, for use as a playful loading indicator. Build it from simple SVG shapes. The tail leads, the body follows with overlapping action, and the ears bounce on each lap. Below it, the word “Loading” is followed by three dots that appear in sequence. Keep the whole thing compact (it should read at 200×200px) and centered on a neutral background."
+    },
+    {
+      "id": "ken-burns-story",
+      "title": "Ken Burns photo story",
+      "category": "photos",
+      "format": "16:9",
+      "duration": 20,
+      "loop": false,
+      "tags": ["slideshow", "ken burns", "captions", "story"],
+      "prompt": "Turn five photos I provide ([PHOTO FILES]) into a 20-second photo story. Give each photo about 4 seconds with a slow Ken Burns move, alternating push-ins, pull-outs and lateral pans so consecutive shots never move the same way. Transition with a soft crossfade plus a brief light-leak overlay. Add a lower-third caption for each photo from my list ([CAPTIONS]) that slides in after 0.5s and out before the next transition. Apply one gentle grade to every shot (lifted blacks, warm highlights) so the set feels unified."
+    },
+    {
+      "id": "parallax-photo",
+      "title": "2.5D parallax photo",
+      "category": "photos",
+      "format": "16:9",
+      "duration": 8,
+      "loop": false,
+      "tags": ["parallax", "depth", "cinematic", "single photo"],
+      "prompt": "Take my photo ([PHOTO FILE]) and give it a 2.5D parallax move. Separate it into three depth layers (background, the main subject, and a foreground element), approximating with masks if no depth map is available and filling the gaps behind the subject by stretching and blurring nearby edges. Over 8 seconds the camera dollies slowly forward and slightly right, with each layer moving at its own speed. Add light atmospheric haze to the background and a soft vignette. It should feel like a cinematic establishing shot."
+    },
+    {
+      "id": "polaroid-scatter",
+      "title": "Polaroid scatter collage",
+      "category": "photos",
+      "format": "1:1",
+      "duration": 10,
+      "loop": false,
+      "tags": ["polaroid", "collage", "memories", "top-down"],
+      "prompt": "Animate eight photos ([PHOTO FILES]) as instant-film prints tossed onto a table, seen from directly above. Each print flies in from off-frame with spin, lands with a small bounce and a soft shadow, and rests at a random angle between −12° and 12°. Handwritten-style captions appear on each print’s white bottom border. Once all eight have landed, the camera pushes in on one featured print, which lifts, straightens and grows to fill the frame. Natural daylight lighting on a warm paper or wood surface."
+    },
+    {
+      "id": "masonry-grid-reveal",
+      "title": "Masonry grid reveal",
+      "category": "photos",
+      "format": "9:16",
+      "duration": 9,
+      "loop": false,
+      "tags": ["grid", "portfolio", "reveal", "gallery"],
+      "prompt": "Create a 9-second 9:16 reveal of a masonry photo grid built from [PHOTO FILES]. Tiles reveal with clip-path wipes in a diagonal wave from the top-left; each image starts at 1.2x scale inside its tile and eases to 1.0. The whole grid then scrolls slowly upward. At 5s one tile expands to full screen, pushing the others aside, and the title “[TITLE]” appears over it on a gradient scrim for legibility. Thin 6px gutters on a white background."
+    },
+    {
+      "id": "duotone-poster",
+      "title": "Duotone poster cutout",
+      "category": "photos",
+      "format": "9:16",
+      "duration": 8,
+      "loop": false,
+      "tags": ["duotone", "portrait", "editorial", "halftone"],
+      "prompt": "Use my portrait photo ([PHOTO FILE]) to make an 8-second poster animation. Convert it to a duotone using [COLOR 1] and [COLOR 2] with a halftone dot texture. Cut out the subject (approximate masking is fine) and pop them forward over a background of giant repeating text reading “[NAME]” that scrolls horizontally, with alternate rows moving at different speeds. The subject scales gently from 1.0 to 1.05 over the clip. Editorial magazine look."
+    },
+    {
+      "id": "radial-visualizer",
+      "title": "Radial audio visualizer",
+      "category": "music",
+      "format": "1:1",
+      "duration": null,
+      "loop": false,
+      "tags": ["audio reactive", "visualizer", "cover art", "spectrum"],
+      "prompt": "Build an audio-reactive visualizer for my track ([AUDIO FILE]). Analyze the frequency spectrum and drive 64 bars arranged radially around a circle, each bar’s length following its frequency band and smoothed so it doesn’t jitter. The inner circle holds my cover art ([COVER IMAGE]), which pulses slightly on kick drums (detect peaks in the low band). Add a slow rotation and a faint glow that grows with overall loudness. Render for the full length of the track, with frames synced exactly to the audio."
+    },
+    {
+      "id": "beat-synced-cuts",
+      "title": "Beat-synced shape cuts",
+      "category": "music",
+      "format": "9:16",
+      "duration": 15,
+      "loop": false,
+      "tags": ["beat sync", "bpm", "cuts", "graphic"],
+      "prompt": "Create a 15-second 9:16 piece that cuts on every beat of [AUDIO FILE] at [BPM] BPM. Each beat switches to a new flat-color frame holding a single bold shape (circle, bar, triangle or ring) in a new position. On every fourth beat the shape scales hard and the background inverts. On the drop, switch to half-beat cuts for two bars. Derive every cut time from the BPM so frames land exactly on the beat, and include the list of beat timestamps in the code."
+    },
+    {
+      "id": "podcast-audiogram",
+      "title": "Podcast audiogram",
+      "category": "music",
+      "format": "1:1",
+      "duration": 30,
+      "loop": false,
+      "tags": ["podcast", "waveform", "captions", "social"],
+      "prompt": "Make a 30-second podcast audiogram for [PODCAST NAME], episode “[EPISODE TITLE]”. Square layout: cover art top-left, show and episode titles top-right, a live waveform of rounded vertical bars driven by the audio ([AUDIO FILE]) through the middle, and word-by-word captions at the bottom generated from a transcript, with the current word highlighted in [ACCENT COLOR]. Run a thin progress bar along the bottom edge. Calm and readable, designed for muted autoplay in social feeds."
+    },
+    {
+      "id": "vinyl-now-playing",
+      "title": "Vinyl now playing",
+      "category": "music",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["vinyl", "turntable", "release", "moody"],
+      "prompt": "Animate a “now playing” scene: a vinyl record spins at 33⅓ RPM on a minimal vector turntable. Draw the grooves as fine concentric rings with a soft sheen that stays still while the record turns, and put my cover art ([COVER IMAGE]) on the center label. At 1s the tonearm swings in and drops onto the record with a tiny bounce. The title “[SONG TITLE]” and artist “[ARTIST]” slide in on the right above a moving progress bar. Warm, moody lighting with a soft spotlight gradient."
+    },
+    {
+      "id": "equalizer-letters",
+      "title": "Equalizer letters",
+      "category": "music",
+      "format": "16:9",
+      "duration": 10,
+      "loop": false,
+      "tags": ["typography", "equalizer", "audio reactive", "neon"],
+      "prompt": "Create a 10-second clip where the letters of “[WORD]” act as equalizer bars: each letter stretches vertically from its baseline in response to its own frequency band of [AUDIO FILE], with bass driving the outer letters and highs driving the middle. Add a mirrored reflection below that fades out. If I don’t provide audio, simulate it with layered sine waves at 120 BPM. Bold condensed type in neon [ACCENT COLOR] on black."
+    },
+    {
+      "id": "editor-typing",
+      "title": "Code typing in an editor",
+      "category": "code",
+      "format": "16:9",
+      "duration": 15,
+      "loop": false,
+      "tags": ["editor", "typing", "syntax", "terminal"],
+      "prompt": "Create a 15-second video of code being written in an editor. Draw a dark editor window with a file tab, line numbers and a minimap. Type a short [LANGUAGE] snippet that [WHAT THE CODE DOES], with a realistic typing rhythm, autocomplete suggestions that pop up and get accepted, and brackets that auto-close. Apply syntax highlighting as each token appears. At the end, a terminal panel slides up from the bottom, a command runs, and green output prints. The camera pushes in slowly on the cursor while typing."
+    },
+    {
+      "id": "animated-diff",
+      "title": "Animated code diff",
+      "category": "code",
+      "format": "16:9",
+      "duration": 10,
+      "loop": false,
+      "tags": ["diff", "code review", "refactor", "merge"],
+      "prompt": "Animate a code diff for [FILE NAME]. Open on the old version of a 15-line function. Removed lines tint red and collapse their height, added lines slide in tinted green with a plus marker in the gutter, and changed tokens inside a line get an inline highlight. A header above the diff shows “+12 −5” with counters that tick up as the changes land. Finish with a “Merged” badge stamping in. Monospace type, clean original styling, and pacing slow enough to actually read the code."
+    },
+    {
+      "id": "terminal-install",
+      "title": "Terminal install sequence",
+      "category": "code",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["terminal", "cli", "install", "ascii"],
+      "prompt": "Animate a terminal session installing [PACKAGE OR TOOL]. A minimal terminal window types the install command, then output streams in: a spinner, a progress bar made of block characters filling up, dependency lines scrolling quickly past, and a final success line with a green checkmark. Then type a second command that runs the tool and prints a small ASCII-art banner. Use realistic timing: fast streaming output, slower human typing. Monospace font, dark theme with soft green and amber highlights."
+    },
+    {
+      "id": "api-round-trip",
+      "title": "API request round trip",
+      "category": "code",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["api", "json", "request", "explainer"],
+      "prompt": "Create a 12-second explainer of a call to [API ENDPOINT]. Left panel: a request card showing the method, URL, headers and a JSON body that types in. A “Send” button is pressed with a click ripple. A packet travels across the center gap along a curved path while a latency counter ticks up in milliseconds. Right panel: the JSON response streams in with syntax highlighting and a “200 OK” badge, then a couple of keys fold and unfold once to show the structure. Clean dark UI, monospace for code, sans-serif for labels."
+    },
+    {
+      "id": "code-builds-ui",
+      "title": "Code builds the UI",
+      "category": "code",
+      "format": "16:9",
+      "duration": 12,
+      "loop": false,
+      "tags": ["split screen", "frontend", "component", "live preview"],
+      "prompt": "Animate a split screen: on the left, the code for a [COMPONENT] types out; on the right, the rendered component builds up in sync, each element appearing the moment its line of code is finished (the card container when the wrapper is typed, then the image, the title, the button). Draw thin connector lines that briefly link each code line to the element it created. End with a cursor interacting with the finished component (a hover state, then a button press). Light editor theme on the left, a clean product-style canvas on the right."
+    }
+  ]
+}

@@ -26,6 +26,7 @@ export const CLIENT_NAMESPACES = [
   'lessonViewer',
   'nav',
   'pillars',
+  'promptLibrary',
   'serviceDetail',
   'serviceForm',
   'story',
