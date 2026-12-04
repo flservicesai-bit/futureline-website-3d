@@ -2362,6 +2362,10 @@
     "close": "Close",
     "youtube": "YouTube"
   },
+  "photoBanner": {
+    "eyebrow": "From our workshops & courses",
+    "label": "Photos from our workshops and courses"
+  },
   "projectsPage": {
     "eyebrow": "Our work",
     "heading": "Projects you can try",

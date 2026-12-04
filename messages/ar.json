@@ -2362,6 +2362,10 @@
     "close": "إغلاق",
     "youtube": "يوتيوب"
   },
+  "photoBanner": {
+    "eyebrow": "من ورشنا ودوراتنا",
+    "label": "صور من ورش العمل والدورات"
+  },
   "projectsPage": {
     "eyebrow": "أعمالنا",
     "heading": "مشاريع يمكنك تجربتها",
