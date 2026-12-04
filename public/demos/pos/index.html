@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luban POS — live demo · FutureLine</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Try Luban POS, a coffee &amp; bakery point of sale with Owner, Cashier and Viewer roles. Runs entirely in your browser.">
+  <meta name="theme-color" content="#1d1a15">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d1a15'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-bar no-print" role="region" aria-label="Demo notice">
+    <span class="demo-bar-msg"><b>Live demo</b><span class="demo-bar-sep"> · Your changes stay in this browser</span></span>
+    <span class="demo-bar-actions">
+      <button type="button" class="demo-bar-btn" id="demo-reset">Reset demo</button>
+      <a class="demo-bar-link" href="/projects">← Back to FutureLine</a>
+    </span>
+  </div>
+  <div id="app"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

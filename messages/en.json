@@ -18,7 +18,8 @@
     "services": "Services",
     "ai": "AI",
     "contact": "Contact",
-    "prompts": "Prompts"
+    "prompts": "Prompts",
+    "projects": "Projects"
   },
   "hero": {
     "eyebrow": "AI Consulting · Applications · Training",
@@ -209,7 +210,8 @@
       "services": "Services",
       "ai": "AI & Automation",
       "contact": "Contact us",
-      "prompts": "Prompt library"
+      "prompts": "Prompt library",
+      "projects": "Projects & demos"
     },
     "contact": "Contact",
     "contactEmail": "Email",
@@ -2161,6 +2163,10 @@
     "prompts": {
       "title": "Motion Prompt Library — FutureLine.ai",
       "description": "55 free, copy-ready prompts for making motion videos with Claude: product UI, charts, kinetic type, particles, characters and more."
+    },
+    "projects": {
+      "title": "Projects — FutureLine.ai",
+      "description": "Software FutureLine builds for businesses in Oman, with live demos you can try in your browser, like a point-of-sale system for a coffee and bakery."
     }
   },
   "notFound": {
@@ -2355,5 +2361,25 @@
     "play": "Play video: {title}",
     "close": "Close",
     "youtube": "YouTube"
+  },
+  "projectsPage": {
+    "eyebrow": "Our work",
+    "heading": "Projects you can try",
+    "lede": "Software we build for businesses in Oman. Open a live demo and use it the way your team would: nothing to install, no sign-up.",
+    "posKind": "Point of sale · Coffee & bakery",
+    "posBody": "A working point-of-sale system for a coffee and bakery in Muscat. Ring up orders, print receipts, refund, manage stock and read the reports, as the owner, a cashier or a viewer.",
+    "featSell": "Sell by cash or card, with discounts and an 80mm printable receipt. Prices include 5% VAT, shown on every receipt.",
+    "featRoles": "Three roles: owner, cashier and viewer, each seeing only what they're allowed to. Cashiers have a 10% discount cap and see only their own orders.",
+    "featStock": "Stock goes down with every sale and back up with a refund, and a sale that would oversell is stopped.",
+    "featReports": "Reports on sales, best sellers and category mix, with profit for the owner only. Two weeks of sample sales are already in.",
+    "featSafe": "Refunds are owner-only, need a reason, and go into the activity log.",
+    "tryDemo": "Try the live demo",
+    "demoNote": "Opens in a new tab. Your changes stay in your browser.",
+    "tryHeading": "Things to try",
+    "tryOwner": "Sign in as the owner: add a product, then check profit in the reports.",
+    "tryCashier": "Sign in as a cashier: ring up an order and print the receipt.",
+    "tryViewer": "Sign in as a viewer: see the reports without cost or profit.",
+    "ctaTitle": "Want a system like this for your business?",
+    "ctaBody": "Tell us how you work and we'll build it around your team."
   }
 }

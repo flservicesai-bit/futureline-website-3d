@@ -39,6 +39,14 @@ const nextConfig = {
       { source: '/.well-known/openid-configuration', destination: '/api/oauth/metadata/server' },
     ];
   },
+  // The POS demo is static files in public/demos/pos/. Link to index.html so
+  // its relative asset paths resolve; the bare path redirects there.
+  async redirects() {
+    return [
+      { source: '/demos/pos', destination: '/demos/pos/index.html', permanent: false },
+      { source: '/demos/pos/', destination: '/demos/pos/index.html', permanent: false },
+    ];
+  },
   async headers() {
     // Public media is served with max-age=0 by default, so every visit
     // re-checked the hero video. A week of caching, then a background
@@ -50,6 +58,21 @@ const nextConfig = {
         source: '/(.*)',
         headers: [
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
+        ],
+      },
+      // Files with an extension skip the middleware, so the demo gets the
+      // site's security headers here (no frames or embeds needed).
+      {
+        source: '/demos/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+          {
+            key: 'Content-Security-Policy',
+            value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+          },
         ],
       },
       { source: '/og/:file*', headers: [{ key: 'Cache-Control', value: imageCache }] },

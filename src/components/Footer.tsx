@@ -77,6 +77,7 @@ export default async function Footer() {
               { label: t('links.prompts'), href: '/prompts' },
               { label: t('links.services'), href: '/services' },
               { label: t('links.ai'), href: '/ai' },
+              { label: t('links.projects'), href: '/projects' },
             ]}
           />
 
