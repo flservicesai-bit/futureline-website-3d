@@ -47,8 +47,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: formatZodError(parsed.error) }, { status: 400 });
     }
     const fields = normalizeCourseData(parsed.data);
-    // Featuring a course on the home page is an admin decision.
+    // Featuring a course and marking it "coming soon" are admin decisions.
     delete fields.featuredSlot;
+    delete fields.comingSoon;
     const course = await prisma.course.create({
       data: {
         ...fields,

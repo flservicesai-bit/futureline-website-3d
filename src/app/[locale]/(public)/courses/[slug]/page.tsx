@@ -17,6 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 import EnrollButton, { type EnrollState } from '@/components/EnrollButton';
+import { NotifyMeForm } from '@/components/courses/NotifyMeForm';
 import { formatCoursePrice } from '@/lib/utils';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -156,6 +157,11 @@ export default async function CourseDetailPage({
             take: 3 - sameCategory.length,
           })),
         ];
+
+  // Coming soon: no price or checkout, a notify-me form instead. Anyone
+  // already enrolled keeps their access.
+  const soon = course.comingSoon && enrollState !== 'enrolled';
+  const ts = await getTranslations({ locale, namespace: 'comingSoon' });
 
   // What checkout charges (src/app/api/checkout/route.ts).
   const charged = course.discountPrice ?? course.price;
@@ -338,10 +344,28 @@ export default async function CourseDetailPage({
                   />
                 </div>
               ) : (
-                <CourseCover category={course.category} image={courseImage(course.thumbnail)} className="aspect-video" />
+                <CourseCover category={course.category} image={courseImage(course.thumbnail)} className="aspect-video">
+                  {soon && <div className="absolute inset-0 bg-navy/30 backdrop-blur-md" aria-hidden />}
+                </CourseCover>
               )}
 
               <div className="space-y-5 p-6">
+                {soon ? (
+                  <>
+                    <div>
+                      <p className="inline-flex items-center rounded-full bg-teal/10 px-3 py-1 text-xs font-semibold text-teal-ink">
+                        {ts('badge')}
+                      </p>
+                      <p className="mt-3 text-2xl font-semibold tracking-tight text-navy">{ts('heading')}</p>
+                    </div>
+                    <NotifyMeForm
+                      slug={course.slug}
+                      defaultName={session?.user?.name ?? ''}
+                      defaultEmail={session?.user?.email ?? ''}
+                    />
+                  </>
+                ) : (
+                <>
                 <div>
                   <p className="text-sm text-ink-muted">{t('price')}</p>
                   <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -365,6 +389,8 @@ export default async function CourseDetailPage({
                   cardEnabled={ompayConfigured()}
                   paymentNotice={enrollState === 'enrolled' ? undefined : paymentNotice}
                 />
+                </>
+                )}
 
                 <div className="border-t border-hairline pt-5">
                   <h2 className="text-sm font-semibold text-navy">{t('includesHeading')}</h2>

@@ -16,6 +16,7 @@ export const CLIENT_NAMESPACES = [
   'auth',
   'buildMockup',
   'changePassword',
+  'comingSoon',
   'courseEnquiry',
   'enroll',
   'errorPage',

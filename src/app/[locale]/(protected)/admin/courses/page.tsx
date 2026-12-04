@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { Link } from '@/i18n/routing';
-import { Plus, Search, Edit, Trash2, Eye, CheckCircle, XCircle, Clock, RotateCcw } from 'lucide-react';
+import { Plus, Search, Edit, Trash2, Eye, CheckCircle, XCircle, Clock, RotateCcw, Hourglass } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
 import { fetchList } from '@/lib/fetch-list';
 
@@ -53,6 +53,21 @@ export default function AdminCoursesPage() {
       }
     } catch {
       alert('Failed to restore course');
+    }
+  };
+
+  // One-click "Coming soon" switch; the edit page has the same checkbox.
+  const toggleComingSoon = async (course: any) => {
+    const next = !course.comingSoon;
+    setCourses((prev) => prev.map((c) => (c.id === course.id ? { ...c, comingSoon: next } : c)));
+    const res = await fetch(`/api/admin/courses/${course.id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ comingSoon: next }),
+    }).catch(() => null);
+    if (!res?.ok) {
+      alert('Could not update the course. Please try again.');
+      fetchCourses();
     }
   };
 
@@ -157,10 +172,27 @@ export default function AdminCoursesPage() {
             </thead>
             <tbody>
               {filtered.map((course) => (
-                <tr key={course.id} className={`border-b border-hairline hover:bg-canvas-card transition-colors ${course.approvalStatus === 'PENDING' && course.status !== 'DELETED' ? 'bg-yellow-500/[0.03]' : ''}`}>
+                <tr key={course.id} className={`group border-b border-hairline hover:bg-canvas-card transition-colors ${course.approvalStatus === 'PENDING' && course.status !== 'DELETED' ? 'bg-yellow-500/[0.03]' : ''}`}>
                   <td className="px-6 py-4">
-                    <div className="font-medium text-ink text-sm">{course.title}</div>
-                    <div className="text-xs text-ink-muted">{course.category}</div>
+                    {/* Not live on the site (draft/archived, or coming soon):
+                        softly blurred until hovered, with a label saying why. */}
+                    {(() => {
+                      const notLive = course.status !== 'DELETED' && (course.status !== 'PUBLISHED' || course.comingSoon);
+                      return (
+                        <div className="flex items-center gap-2">
+                          <div className={notLive ? 'blur-[1.5px] opacity-60 transition duration-200 group-hover:blur-0 group-hover:opacity-100' : ''}>
+                            <div className="font-medium text-ink text-sm">{course.title}</div>
+                            <div className="text-xs text-ink-muted">{course.category}</div>
+                          </div>
+                          {course.status !== 'DELETED' && course.comingSoon && (
+                            <span className="shrink-0 rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-bold uppercase text-violet-500">Coming soon</span>
+                          )}
+                          {notLive && !course.comingSoon && (
+                            <span className="shrink-0 rounded-full border border-hairline bg-canvas-card px-2 py-0.5 text-[10px] font-bold uppercase text-ink-muted">Not on site</span>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </td>
                   <td className="px-6 py-4 text-sm text-ink-muted">
                     {course.instructor ? `${course.instructor.firstName} ${course.instructor.lastName}`.trim() : <span className="text-ink-muted">No instructor</span>}
@@ -229,6 +261,14 @@ export default function AdminCoursesPage() {
                           ) : (
                             <span className="p-2 text-slate-700 cursor-not-allowed" title="Publish course to preview it"><Eye size={16} /></span>
                           )}
+                          <button
+                            onClick={() => toggleComingSoon(course)}
+                            className={`p-2 transition-colors ${course.comingSoon ? 'text-violet-500 hover:text-ink-muted' : 'text-ink-muted hover:text-violet-500'}`}
+                            title={course.comingSoon ? 'Coming soon: click to open the course for sale' : 'Mark as coming soon'}
+                            aria-pressed={!!course.comingSoon}
+                          >
+                            <Hourglass size={16} />
+                          </button>
                           <Link href={`/admin/courses/${course.id}/edit`} className="p-2 text-ink-muted hover:text-teal-400 transition-colors"><Edit size={16} /></Link>
                           <button onClick={() => deleteCourse(course.id, false)} className="p-2 text-ink-muted hover:text-red-400 transition-colors" title="Move to archive"><Trash2 size={16} /></button>
                         </>

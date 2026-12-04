@@ -22,6 +22,7 @@ const STATIC_PAGES: Entry[] = [
   { path: '/courses', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/audit', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/faq', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/contact', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/services', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/services/digitalisation', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/services/custom-software', changeFrequency: 'monthly', priority: 0.5 },

@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/routing';
 import { getTranslations } from 'next-intl/server';
-import { BookOpen, CalendarDays, Clock } from 'lucide-react';
+import { BookOpen, CalendarDays, Clock, Hourglass } from 'lucide-react';
 import { formatCoursePrice } from '@/lib/utils';
 import { courseDeliveryLabel, courseLevelLabel, courseScheduleLabel } from '@/lib/course-labels';
 import { courseImage } from '@/lib/course-image';
@@ -20,6 +20,7 @@ export type CourseCardData = {
   price: number;
   discountPrice: number | null;
   thumbnail: string | null;
+  comingSoon?: boolean;
   instructor: { firstName: string | null; lastName: string | null; image: string | null } | null;
   _count: { lessons: number };
 };
@@ -39,6 +40,7 @@ export const courseCardSelect = {
   price: true,
   discountPrice: true,
   thumbnail: true,
+  comingSoon: true,
   instructor: { select: { firstName: true, lastName: true, image: true } },
   _count: { select: { lessons: true } },
 } as const;
@@ -55,6 +57,9 @@ export async function CourseCard({
   enrolled?: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: 'coursesPage' });
+  const tc = await getTranslations({ locale, namespace: 'comingSoon' });
+  // Enrolled learners keep their normal card even if the course is later marked coming soon.
+  const soon = !!course.comingSoon && !enrolled;
   // Counts render as plain strings so Arabic keeps Latin digits.
   const count = (n: number) => ({ count: n, n: String(n) });
 
@@ -83,8 +88,20 @@ export async function CourseCard({
       data-cursor="hover"
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-canvas-card shadow-[0_1px_2px_rgba(1,28,65,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-teal/40 hover:shadow-[0_12px_32px_-12px_rgba(1,28,65,0.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
     >
-      <CourseCover category={course.category} image={courseImage(course.thumbnail)} className="aspect-[16/9]">
-        <div className="absolute start-3 top-3 flex flex-wrap gap-1.5">
+      <CourseCover
+        category={course.category}
+        image={courseImage(course.thumbnail)}
+        className="aspect-[16/9]"
+      >
+        {soon && (
+          <div className="absolute inset-0 z-[1] flex items-center justify-center bg-navy/30 backdrop-blur-md">
+            <span className="flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-navy shadow-lg">
+              <Hourglass size={15} aria-hidden className="text-teal-ink" />
+              {tc('badge')}
+            </span>
+          </div>
+        )}
+        <div className="absolute start-3 top-3 z-[2] flex flex-wrap gap-1.5">
           <span className={badge}>{courseLevelLabel(t, course.level)}</span>
           <span className={badge}>{courseDeliveryLabel(t, course.deliveryType)}</span>
         </div>
@@ -160,6 +177,8 @@ export async function CourseCard({
           <span className="flex flex-shrink-0 items-baseline gap-2">
             {enrolled ? (
               <span className="text-sm font-semibold text-teal-ink">{t('cardContinue')}</span>
+            ) : soon ? (
+              <span className="text-sm font-semibold text-teal-ink">{tc('cardCta')}</span>
             ) : charged <= 0 ? (
               <span className="text-base font-semibold text-navy">{t('cardFree')}</span>
             ) : (

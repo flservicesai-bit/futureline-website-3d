@@ -61,6 +61,8 @@ export const courseSchema = z.object({
     (v) => (v === '' ? null : v),
     z.coerce.number().int().min(1).max(3).nullable().optional(),
   ),
+  // Admin-only: show as a blurred "Coming soon" card with no checkout.
+  comingSoon: z.boolean().optional(),
   // "What you'll learn" overrides — used when the course is featured.
   // All optional; falls back to NeuralPathway's slot defaults if absent.
   highlightStatValue: z.string().max(40).optional().nullable().or(z.literal('')),
@@ -151,7 +153,7 @@ const COURSE_WRITE_FIELDS = new Set([
   'startDate', 'endDate', 'seatCapacity', 'location',
   'instructorId', 'thumbnail', 'marketingVideoUrl',
   'status', 'approvalStatus', 'rejectionReason',
-  'featuredSlot',
+  'featuredSlot', 'comingSoon',
   'highlightStatValue', 'highlightStatLabel', 'highlightBullets',
 ]);
 
@@ -169,6 +171,7 @@ export function normalizeCourseData(data: any) {
   if (typeof normalized.endDate === 'string' && normalized.endDate) {
     normalized.endDate = new Date(normalized.endDate);
   }
+  if ('comingSoon' in normalized) normalized.comingSoon = normalized.comingSoon === true || normalized.comingSoon === 'true';
   // "No instructor" arrives as '' from a <select>; the column needs null.
   if (normalized.instructorId === '') normalized.instructorId = null;
   // courseFormat / scheduleStatus — drop empty strings so the DB

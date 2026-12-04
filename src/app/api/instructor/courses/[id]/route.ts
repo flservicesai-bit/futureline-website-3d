@@ -37,9 +37,10 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     delete data.instructorId;
     delete data.approvalStatus;
     const fields = normalizeCourseData(data);
-    // Admin-only fields: featuring, and the reviewer's rejection note.
+    // Admin-only fields: featuring, "coming soon", and the reviewer's rejection note.
     delete fields.featuredSlot;
     delete fields.rejectionReason;
+    delete fields.comingSoon;
     const updated = await prisma.course.update({
       where: { id: id },
       data: { ...fields, approvalStatus: 'PENDING' },
