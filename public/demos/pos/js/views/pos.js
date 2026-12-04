@@ -289,7 +289,7 @@ export async function render(view) {
   function showReceipt(order) {
     const m = openModal(html`
       <div class="receipt-modal">
-        <div class="done-badge">✓ Sale complete${order.payment_method === 'cash' && order.change ? html` · Change <b>${omr(order.change)}</b>` : ''}</div>
+        <div class="done-badge no-print">✓ Sale complete${order.payment_method === 'cash' && order.change ? html` · Change <b>${omr(order.change)}</b>` : ''}</div>
         ${receipt(order)}
         <div class="modal-actions no-print">
           <button class="btn" id="print">${icon('print', 18)} Print receipt</button>
