@@ -8,62 +8,6 @@ import { FadeUp } from '@/components/motion/FadeUp';
 
 export const generateMetadata = metadataFor('projects', '/projects');
 
-/** A small, static picture of the POS, using items and prices from the demo's seed data. */
-function PosMock() {
-  const tiles = [
-    ['Flat White', '1.500', 'bg-amber-200/70'],
-    ['Butter Croissant', '0.700', 'bg-orange-200/70'],
-    ['Karak Chai', '0.500', 'bg-yellow-200/70'],
-    ['Iced Spanish Latte', '1.800', 'bg-sky-200/70'],
-    ['Date Cake', '1.100', 'bg-rose-200/70'],
-    ['Cappuccino', '1.400', 'bg-stone-300/70'],
-  ];
-  return (
-    <div dir="ltr" aria-hidden className="overflow-hidden rounded-xl border border-navy/10 bg-white text-left text-[11px] text-slate-700 shadow-[0_30px_60px_-25px_rgba(1,28,65,0.45)]">
-      <div className="flex items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-3 py-2">
-        <span className="h-2 w-2 rounded-full bg-red-300" />
-        <span className="h-2 w-2 rounded-full bg-amber-300" />
-        <span className="h-2 w-2 rounded-full bg-emerald-300" />
-        <span className="ms-3 font-semibold text-slate-500">Luban POS · Register</span>
-      </div>
-      <div className="grid gap-3 p-3 sm:grid-cols-[1fr_150px]">
-        <div className="grid grid-cols-3 gap-2">
-          {tiles.map(([name, price, bg]) => (
-            <div key={name} className={`min-w-0 break-words rounded-lg ${bg} p-2`}>
-              <div className="font-semibold leading-tight text-slate-800">{name}</div>
-              <div className="mt-3 tabular-nums text-slate-600">{price}</div>
-            </div>
-          ))}
-        </div>
-        <div className="flex flex-col rounded-lg border border-slate-200 p-2">
-          <div className="font-semibold text-slate-800">Order</div>
-          {[
-            ['2 × Flat White', '3.000'],
-            ['1 × Butter Croissant', '0.700'],
-            ['1 × Karak Chai', '0.500'],
-          ].map(([l, p]) => (
-            <div key={l} className="mt-1.5 flex justify-between">
-              <span>{l}</span>
-              <span className="tabular-nums">{p}</span>
-            </div>
-          ))}
-          <div className="mt-auto border-t border-slate-200 pt-1.5">
-            <div className="flex justify-between text-slate-500">
-              <span>VAT 5% incl.</span>
-              <span className="tabular-nums">0.200</span>
-            </div>
-            <div className="mt-0.5 flex justify-between font-bold text-slate-900">
-              <span>Total OMR</span>
-              <span className="tabular-nums">4.200</span>
-            </div>
-            <div className="mt-2 rounded-md bg-emerald-600 py-1.5 text-center font-semibold text-white">Charge</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /** The three projects shown with a screenshot of their demo (public/projects/). */
 const SHOWCASE = [
   { key: 'restaurant', demo: '/demos/restaurant/index.html', name: 'Ember & Olive Kitchen' },
@@ -205,7 +149,24 @@ export default async function ProjectsPage() {
               </div>
             </div>
             <div className="space-y-5">
-              <PosMock />
+              <a href="/demos/pos/index.html" target="_blank" rel="noopener" data-cursor="hover" className="group block">
+                <div dir="ltr" className="overflow-hidden rounded-xl border border-navy/10 bg-white shadow-[0_30px_60px_-25px_rgba(1,28,65,0.45)]">
+                  <div className="flex items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-3 py-2 text-[11px]">
+                    <span className="h-2 w-2 rounded-full bg-red-300" />
+                    <span className="h-2 w-2 rounded-full bg-amber-300" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-300" />
+                    <span className="ms-3 font-semibold text-slate-500">Luban Coffee &amp; Bakery</span>
+                  </div>
+                  <Image
+                    src="/projects/pos.webp"
+                    alt={t('posAlt')}
+                    width={1200}
+                    height={722}
+                    sizes="(min-width: 1024px) 520px, 100vw"
+                    className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+              </a>
               <div className="rounded-xl border border-hairline bg-canvas p-5">
                 <p className="text-sm font-semibold text-ink">{t('tryHeading')}</p>
                 <ul className="mt-3 space-y-2">
