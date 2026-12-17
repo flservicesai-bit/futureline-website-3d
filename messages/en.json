@@ -2372,6 +2372,7 @@
     "lede": "Software we build for businesses in Oman. Open a live demo and use it the way your team would: nothing to install, no sign-up.",
     "posKind": "Point of sale · Coffee & bakery",
     "posBody": "A working point-of-sale system for a coffee and bakery in Muscat. Ring up orders, print receipts, refund, manage stock and read the reports, as the owner, a cashier or a viewer.",
+    "posAlt": "The Luban POS dashboard: today's sales, revenue and profit trends, a revenue chart and activity rings.",
     "featSell": "Sell by cash or card, with discounts and an 80mm printable receipt. Prices include 5% VAT, shown on every receipt.",
     "featRoles": "Three roles: owner, cashier and viewer, each seeing only what they're allowed to. Cashiers have a 10% discount cap and see only their own orders.",
     "featStock": "Stock goes down with every sale and back up with a refund, and a sale that would oversell is stopped.",

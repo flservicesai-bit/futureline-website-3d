@@ -539,9 +539,12 @@ label > input, label > select { margin-top: 6px; font-weight: 400; font-size: 1r
 .feed-row.refunded b { color: var(--label-3); text-decoration: line-through; }
 
 /* ---------- responsive ---------- */
+/* the dashboard needs ~1100px beside the 248px sidebar for its 4-up rows; go 2-up below that */
+@media (max-width: 1360px) {
+  .c3, .c4, .c5 { grid-column: span 6; } .c7, .c8 { grid-column: span 12; }
+}
 @media (max-width: 1180px) {
   .pos { grid-template-columns: minmax(0, 1fr) 350px; }
-  .c3 { grid-column: span 6; } .c4, .c5 { grid-column: span 6; } .c7, .c8 { grid-column: span 12; }
   .audit li { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (max-width: 860px) {
