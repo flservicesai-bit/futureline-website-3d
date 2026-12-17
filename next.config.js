@@ -39,12 +39,15 @@ const nextConfig = {
       { source: '/.well-known/openid-configuration', destination: '/api/oauth/metadata/server' },
     ];
   },
-  // The POS demo is static files in public/demos/pos/. Link to index.html so
-  // its relative asset paths resolve; the bare path redirects there.
+  // Demos are static files in public/demos/. Link to index.html so relative
+  // asset paths resolve; the bare path redirects there. The retired Luban POS
+  // demo's old links land on the dashboard demo that replaced it.
   async redirects() {
     return [
-      { source: '/demos/pos', destination: '/demos/pos/index.html', permanent: false },
-      { source: '/demos/pos/', destination: '/demos/pos/index.html', permanent: false },
+      { source: '/demos/dashboard', destination: '/demos/dashboard/index.html', permanent: false },
+      { source: '/demos/dashboard/', destination: '/demos/dashboard/index.html', permanent: false },
+      { source: '/demos/pos', destination: '/demos/dashboard/index.html', permanent: false },
+      { source: '/demos/pos/:path*', destination: '/demos/dashboard/index.html', permanent: false },
     ];
   },
   async headers() {

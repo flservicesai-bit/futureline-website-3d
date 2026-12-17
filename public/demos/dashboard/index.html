@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sablah Studio — business dashboard live demo · FutureLine</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Try a business dashboard for a small agency: cash and runway, revenue and expenses, clients, projects and the team's sprint. Runs entirely in your browser.">
+  <meta name="theme-color" content="#13294a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2313294a'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%232fd0c0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="Demo notice">
+    <span class="demo-bar-msg"><b>Live demo</b><span class="demo-bar-sep"> · Sample data for a made-up agency. Your changes stay in this browser</span></span>
+    <span class="demo-bar-actions">
+      <button type="button" class="demo-bar-btn" id="demo-reset">Reset demo</button>
+      <a class="demo-bar-link" href="/projects">← Back to FutureLine</a>
+    </span>
+  </div>
+  <div class="scene" aria-hidden="true"><div class="orb-field"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div><div class="scene-grid"></div></div>
+  <div id="app"></div>
+  <div class="modal-overlay" id="modal" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/app.js"></script>
+  <script src="../track.js" defer></script>
+</body>
+</html>
