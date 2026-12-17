@@ -61,8 +61,12 @@ export async function render(view) {
         <button class="chip ${c.id === catId ? 'on' : ''}" role="tab" aria-selected="${c.id === catId}" data-cat="${c.id}">${c.name}</button>`)}`);
   }
 
+  let gridKey = null; // tiles animate in only when the list itself changes, not on every cart update
   function drawGrid() {
     const list = visible();
+    const key = `${catId}|${query}`;
+    gridEl.classList.toggle('settled', key === gridKey);
+    gridKey = key;
     if (!list.length) { mount(gridEl, html`<div class="empty small"><p>No items match “${query}”.</p></div>`); return; }
     mount(gridEl, html`${list.map((p, i) => {
       const inCart = cart.get(p.id) || 0;

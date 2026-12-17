@@ -4,10 +4,10 @@ import { renderLogin } from './views/login.js';
 const app = document.getElementById('app');
 
 const NAV = [
+  { id: 'reports',  label: 'Dashboard', icon: 'dashboard',  allow: () => can('reports.read'),                      view: () => import('./views/reports.js') },
   { id: 'pos',      label: 'Sell',      icon: 'sell',     allow: () => can('pos.sell'),                          view: () => import('./views/pos.js') },
   { id: 'orders',   label: 'Orders',    icon: 'orders',   allow: () => canAny('orders.read', 'orders.read.own'), view: () => import('./views/orders.js') },
   { id: 'products', label: 'Inventory', icon: 'products', allow: () => can('products.read'),                     view: () => import('./views/products.js') },
-  { id: 'reports',  label: 'Reports',   icon: 'reports',  allow: () => can('reports.read'),                      view: () => import('./views/reports.js') },
   { id: 'users',    label: 'Team',      icon: 'users',    allow: () => can('users.manage'),                      view: () => import('./views/users.js') },
 ];
 
@@ -24,17 +24,21 @@ function showShell() {
   mount(app, html`
     <div class="shell">
       <nav class="rail" aria-label="Main">
-        <div class="rail-logo" title="${state.config.store_name}">L</div>
+        <div class="rail-brand">
+          <div class="rail-logo" aria-hidden="true">L</div>
+          <div><b>${state.config.store_name.split(' ')[0]}</b><small>${state.config.store_name.replace(/^\S+\s*/, '') || 'Point of sale'}</small></div>
+        </div>
+        <div class="rail-label">Menu</div>
         <div class="rail-items">
           ${items.map((n) => html`
             <a class="rail-item" href="#/${n.id}" data-nav="${n.id}">
-              ${icon(n.icon, 22)}<span>${n.label}</span>
+              ${icon(n.icon, 20)}<span>${n.label}</span>
             </a>`)}
         </div>
         <div class="rail-user">
           <div class="who" title="${state.user.name}">
             <span class="avatar">${state.user.name.split(' ').map((p) => p[0]).slice(0, 2).join('')}</span>
-            <span class="role role-${state.user.role}">${ROLE_LABEL[state.user.role]}</span>
+            <span class="who-text"><span class="who-name">${state.user.name}</span><span class="role role-${state.user.role}">${ROLE_LABEL[state.user.role]}</span></span>
           </div>
           <button class="rail-item" id="logout" aria-label="Sign out and switch role" title="Sign out and switch role">${icon('logout', 20)}<span>Sign out</span></button>
         </div>
