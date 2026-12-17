@@ -482,6 +482,19 @@ export function createStore({ storage = globalThis.localStorage, key = STORAGE_K
     out.payments = [...pay.values()].sort((a, b) => cmp(a.method, b.method));
     out.categories = [...cats.values()].sort((a, b) => b.sales - a.sales);
 
+    // Sales by local hour across the range (for the "busiest hours" chart).
+    const hourly = Array.from({ length: 24 }, (_, hour) => ({ hour, orders: 0, revenue: 0 }));
+    for (const o of completed) {
+      const h = new Date(Date.parse(o.created_at) + CONFIG.tzOffsetHours * HOUR).getUTCHours();
+      hourly[h].orders++; hourly[h].revenue += o.total;
+    }
+    out.hourly = hourly;
+
+    // The equal-length period just before this one, for trend deltas. Zero when there is no history that far back.
+    const prevStart = localDate(2 * days - 1);
+    const prevDone = S.orders.filter((o) => o.status === 'completed' && localDay(o.created_at) >= prevStart && localDay(o.created_at) < start);
+    out.prev = { orders: prevDone.length, revenue: prevDone.reduce((s, o) => s + o.total, 0) };
+
     out.low_stock = S.products.filter((p) => p.active && p.stock <= p.low_stock)
       .sort((a, b) => a.stock - b.stock || cmp(a.name, b.name)).slice(0, 8)
       .map(({ id, name, emoji, stock, low_stock }) => ({ id, name, emoji, stock, low_stock }));

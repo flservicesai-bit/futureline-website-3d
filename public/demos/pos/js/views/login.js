@@ -18,17 +18,17 @@ export async function renderLogin(app, onSuccess) {
       <section class="login-art" aria-hidden="true">
         <div class="steam"></div>
         <h1>Luban<br><em>Coffee &amp; Bakery</em></h1>
-        <p>Point of sale</p>
+        <p>Point of sale, inventory and live reports.</p>
         <div class="login-receipt">
           <div>1 × Karak Chai <b>0.500</b></div>
           <div>2 × Butter Croissant <b>1.400</b></div>
           <div class="sep"></div>
-          <div>TOTAL OMR <b>1.900</b></div>
+          <div><b>Total</b> <b>OMR 1.900</b></div>
         </div>
       </section>
       <section class="login-panel">
         <div class="login-intro">
-          <h2>Open the till</h2>
+          <h2>Sign in</h2>
           <p class="hint">Pick a role to sign in. No password needed: each role sees a different app, and you can switch any time with Sign out.</p>
         </div>
         <div class="demo-box">
